@@ -1,0 +1,40 @@
+{
+  "aiTitle": "AI suggestions",
+  "aiSwitch": "AI via the family server",
+  "aiSwitchText": "Optional. Suggests e.g. adjustments to your plan. Off by default.",
+  "aiNeedsHub": "Connect to a family server first.",
+  "aiNoticeTitle": "AI on your server",
+  "aiNoticeText": "For a suggestion, exercises, targets and your recent results are sent in plain text to your family server (model e.g. Gemma). The server stores and logs none of it. Names are not sent.",
+  "aiNoticeOk": "Got it, turn on",
+  "aiCoach": "Adjust plan with AI",
+  "aiThinking": "The AI is thinking … this can take a few minutes on the server.",
+  "aiUnavailable": "AI is currently not available on the family server or not allowed for Fitness.",
+  "aiFailed": "No usable suggestion. Please try again later.",
+  "aiNoChanges": "The AI would change nothing – your plan fits.",
+  "aiApply": "Apply",
+  "aiApplied": "Suggestion applied – remember to save.",
+  "aiSuggestionTitle": "Suggestion",
+  "aiSetsReps": "{sets} × {min}–{max}",
+  "@aiSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aiRest": "Rest {seconds} s",
+  "@aiRest": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "aiHint": "Suggestions are not medical advice. Stop if it hurts."
+}

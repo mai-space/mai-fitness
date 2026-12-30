@@ -122,7 +122,11 @@ class Reminders {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final last = await (db.select(db.workouts)
-          ..where((t) => t.finishedAt.isNotNull())
+          ..where(
+            (t) =>
+                t.finishedAt.isNotNull() &
+                t.profileId.equalsExp(db.activeProfile),
+          )
           ..orderBy([
             (t) => OrderingTerm(expression: t.startedAt, mode: OrderingMode.desc),
           ])

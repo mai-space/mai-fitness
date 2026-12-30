@@ -1,12 +1,22 @@
 # Fitness (mai-fitness)
 
-Trainingsbegleiter für Studio und Zuhause — **lokal, ohne Konto**, auf
+Trainingsbegleiter für Studio und Zuhause — **lokal zuerst, ohne Pflicht-Konto**, auf
 Deutsch und Englisch. Gleiche Prinzipien und gleicher Stack wie die anderen
 Mai-Apps (Haushalt, Budget, Ärzte).
 
 > Erste Version (v0.1). Konzept und Roadmap: [`project-docs/KONZEPT.md`](project-docs/KONZEPT.md)
 
 ## Features
+
+- **Profile („Für wen?“):** Jede Person hat eigene Pläne, Trainings,
+  Rekorde und Erfolge; Wechsel oben rechts auf „Heute“.
+- **Familienserver (optional):** Abgleich über einen selbst gehosteten
+  [Mai Hub](https://github.com/mai-space/app-hub) – zwischen eigenen Geräten
+  und Mai-Apps (Kopplungs-Link), Profile mit der Familie geteilt (Einladung).
+  Ende-zu-Ende verschlüsselt (`mai-hub-1`), Wiederherstellungsschlüssel.
+- **KI (optional, Standard aus):** „Plan mit KI anpassen“ über das
+  KI-Gateway des Familienservers (z. B. Gemma); Vorschlag prüfen, dann
+  übernehmen.
 
 - **Übungsbibliothek:** 63 Übungen mit Anleitung (Einstellung am Gerät,
   Ablauf, Tipps, typische Fehler, leichtere/schwerere Variante) — gängige
@@ -38,7 +48,13 @@ Mai-Apps (Haushalt, Budget, Ärzte).
 
 - Alle Daten nur auf dem Gerät, Datenbank verschlüsselt (SQLite3 Multiple
   Ciphers), Schlüssel im Android Keystore.
-- Keine INTERNET-Berechtigung, kein Android-Backup, keine Analytics.
+- INTERNET nur für den optionalen Familienserver: Verbindungen nur zur
+  selbst eingetragenen Adresse, nur HTTPS, Inhalte Ende-zu-Ende
+  verschlüsselt. Ohne Server kein Netzverkehr. Die KI-Funktion schickt nur
+  auf Tippen Übungen, Ziele und letzte Leistungen (keine Namen) an euren
+  Server, der nichts speichert.
+- Kein Android-Backup, keine Analytics. Der Server-Anmeldestand landet nie
+  in Sicherungen.
 - Uhr: Nur wenn auf einer gekoppelten Uhr die Fitness-Uhr-App installiert
   ist, geht ein knapper Stand (Planname, Tag, Woche, Serie — keine Übungen,
   Gewichte oder Verlauf) über die Wearable-Datenschicht der

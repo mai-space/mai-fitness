@@ -66,6 +66,28 @@ void main() {
     expect(tmp.listSync().whereType<Directory>(), isEmpty);
   });
 
+  test('Hub-Anmeldung bleibt beim Gerät und landet nie in der Sicherung', () async {
+    await seed();
+    await db.into(db.hubKv).insert(const HubKvData(key: 'account', value: 'GEHEIM-GERAET-A'));
+    final file = await service.createBackupFile('geheim123');
+    final contents = await BackupArchive.open(await file.readAsBytes(), 'geheim123');
+    final path = '${tmp.path}/check.sqlite';
+    await File(path).writeAsBytes(contents.database);
+    final raw = sqlite3.open(path);
+    addTearDown(raw.close);
+    expect(raw.select('SELECT * FROM hub_kv'), isEmpty);
+
+    // Wiederherstellen auf einem verbundenen Gerät: dessen Anmeldung bleibt,
+    // die wiederhergestellten Zeilen gelten als geändert (für die anderen Geräte).
+    await db.customStatement('UPDATE hub_meta SET dirty = 0, rev = 5');
+    await (db.update(db.hubKv)..where((t) => t.key.equals('account')))
+        .write(const HubKvCompanion(value: Value('GEHEIM-GERAET-B')));
+    await service.restoreFile(file.path, 'geheim123');
+    expect((await db.select(db.hubKv).getSingle()).value, 'GEHEIM-GERAET-B');
+    final meta = await db.select(db.hubMeta).get();
+    expect(meta.where((m) => m.collection == 'routines').single.dirty, isTrue);
+  });
+
   test('falsches Passwort lässt Daten unverändert', () async {
     await seed();
     final file = await service.createBackupFile('geheim123');

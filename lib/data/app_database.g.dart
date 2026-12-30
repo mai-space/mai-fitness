@@ -799,6 +799,17 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -806,6 +817,7 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     sortOrder,
     archived,
     createdAt,
+    profileId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -852,6 +864,12 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    }
     return context;
   }
 
@@ -881,6 +899,10 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      ),
     );
   }
 
@@ -896,12 +918,16 @@ class Routine extends DataClass implements Insertable<Routine> {
   final int sortOrder;
   final bool archived;
   final DateTime createdAt;
+
+  /// Profil, dem der Plan gehört (v2).
+  final String? profileId;
   const Routine({
     required this.id,
     required this.name,
     required this.sortOrder,
     required this.archived,
     required this.createdAt,
+    this.profileId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -911,6 +937,9 @@ class Routine extends DataClass implements Insertable<Routine> {
     map['sort_order'] = Variable<int>(sortOrder);
     map['archived'] = Variable<bool>(archived);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || profileId != null) {
+      map['profile_id'] = Variable<String>(profileId);
+    }
     return map;
   }
 
@@ -921,6 +950,9 @@ class Routine extends DataClass implements Insertable<Routine> {
       sortOrder: Value(sortOrder),
       archived: Value(archived),
       createdAt: Value(createdAt),
+      profileId: profileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profileId),
     );
   }
 
@@ -935,6 +967,7 @@ class Routine extends DataClass implements Insertable<Routine> {
       sortOrder: serializer.fromJson<int>(json['sortOrder']),
       archived: serializer.fromJson<bool>(json['archived']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      profileId: serializer.fromJson<String?>(json['profileId']),
     );
   }
   @override
@@ -946,6 +979,7 @@ class Routine extends DataClass implements Insertable<Routine> {
       'sortOrder': serializer.toJson<int>(sortOrder),
       'archived': serializer.toJson<bool>(archived),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'profileId': serializer.toJson<String?>(profileId),
     };
   }
 
@@ -955,12 +989,14 @@ class Routine extends DataClass implements Insertable<Routine> {
     int? sortOrder,
     bool? archived,
     DateTime? createdAt,
+    Value<String?> profileId = const Value.absent(),
   }) => Routine(
     id: id ?? this.id,
     name: name ?? this.name,
     sortOrder: sortOrder ?? this.sortOrder,
     archived: archived ?? this.archived,
     createdAt: createdAt ?? this.createdAt,
+    profileId: profileId.present ? profileId.value : this.profileId,
   );
   Routine copyWithCompanion(RoutinesCompanion data) {
     return Routine(
@@ -969,6 +1005,7 @@ class Routine extends DataClass implements Insertable<Routine> {
       sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
       archived: data.archived.present ? data.archived.value : this.archived,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
     );
   }
 
@@ -979,13 +1016,15 @@ class Routine extends DataClass implements Insertable<Routine> {
           ..write('name: $name, ')
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('profileId: $profileId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, sortOrder, archived, createdAt);
+  int get hashCode =>
+      Object.hash(id, name, sortOrder, archived, createdAt, profileId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -994,7 +1033,8 @@ class Routine extends DataClass implements Insertable<Routine> {
           other.name == this.name &&
           other.sortOrder == this.sortOrder &&
           other.archived == this.archived &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.profileId == this.profileId);
 }
 
 class RoutinesCompanion extends UpdateCompanion<Routine> {
@@ -1003,6 +1043,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
   final Value<int> sortOrder;
   final Value<bool> archived;
   final Value<DateTime> createdAt;
+  final Value<String?> profileId;
   final Value<int> rowid;
   const RoutinesCompanion({
     this.id = const Value.absent(),
@@ -1010,6 +1051,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RoutinesCompanion.insert({
@@ -1018,6 +1060,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     this.sortOrder = const Value.absent(),
     this.archived = const Value.absent(),
     required DateTime createdAt,
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -1028,6 +1071,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     Expression<int>? sortOrder,
     Expression<bool>? archived,
     Expression<DateTime>? createdAt,
+    Expression<String>? profileId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1036,6 +1080,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
       if (sortOrder != null) 'sort_order': sortOrder,
       if (archived != null) 'archived': archived,
       if (createdAt != null) 'created_at': createdAt,
+      if (profileId != null) 'profile_id': profileId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1046,6 +1091,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     Value<int>? sortOrder,
     Value<bool>? archived,
     Value<DateTime>? createdAt,
+    Value<String?>? profileId,
     Value<int>? rowid,
   }) {
     return RoutinesCompanion(
@@ -1054,6 +1100,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
       sortOrder: sortOrder ?? this.sortOrder,
       archived: archived ?? this.archived,
       createdAt: createdAt ?? this.createdAt,
+      profileId: profileId ?? this.profileId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1076,6 +1123,9 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1090,6 +1140,7 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
           ..write('sortOrder: $sortOrder, ')
           ..write('archived: $archived, ')
           ..write('createdAt: $createdAt, ')
+          ..write('profileId: $profileId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1722,6 +1773,17 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1730,6 +1792,7 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
     startedAt,
     finishedAt,
     note,
+    profileId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1782,6 +1845,12 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
         note.isAcceptableOrUnknown(data['note']!, _noteMeta),
       );
     }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    }
     return context;
   }
 
@@ -1815,6 +1884,10 @@ class $WorkoutsTable extends Workouts with TableInfo<$WorkoutsTable, Workout> {
         DriftSqlType.string,
         data['${effectivePrefix}note'],
       ),
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      ),
     );
   }
 
@@ -1831,6 +1904,9 @@ class Workout extends DataClass implements Insertable<Workout> {
   final DateTime startedAt;
   final DateTime? finishedAt;
   final String? note;
+
+  /// Profil, das trainiert hat (v2).
+  final String? profileId;
   const Workout({
     required this.id,
     this.routineId,
@@ -1838,6 +1914,7 @@ class Workout extends DataClass implements Insertable<Workout> {
     required this.startedAt,
     this.finishedAt,
     this.note,
+    this.profileId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1854,6 +1931,9 @@ class Workout extends DataClass implements Insertable<Workout> {
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
+    if (!nullToAbsent || profileId != null) {
+      map['profile_id'] = Variable<String>(profileId);
+    }
     return map;
   }
 
@@ -1869,6 +1949,9 @@ class Workout extends DataClass implements Insertable<Workout> {
           ? const Value.absent()
           : Value(finishedAt),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      profileId: profileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profileId),
     );
   }
 
@@ -1884,6 +1967,7 @@ class Workout extends DataClass implements Insertable<Workout> {
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       finishedAt: serializer.fromJson<DateTime?>(json['finishedAt']),
       note: serializer.fromJson<String?>(json['note']),
+      profileId: serializer.fromJson<String?>(json['profileId']),
     );
   }
   @override
@@ -1896,6 +1980,7 @@ class Workout extends DataClass implements Insertable<Workout> {
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'finishedAt': serializer.toJson<DateTime?>(finishedAt),
       'note': serializer.toJson<String?>(note),
+      'profileId': serializer.toJson<String?>(profileId),
     };
   }
 
@@ -1906,6 +1991,7 @@ class Workout extends DataClass implements Insertable<Workout> {
     DateTime? startedAt,
     Value<DateTime?> finishedAt = const Value.absent(),
     Value<String?> note = const Value.absent(),
+    Value<String?> profileId = const Value.absent(),
   }) => Workout(
     id: id ?? this.id,
     routineId: routineId.present ? routineId.value : this.routineId,
@@ -1913,6 +1999,7 @@ class Workout extends DataClass implements Insertable<Workout> {
     startedAt: startedAt ?? this.startedAt,
     finishedAt: finishedAt.present ? finishedAt.value : this.finishedAt,
     note: note.present ? note.value : this.note,
+    profileId: profileId.present ? profileId.value : this.profileId,
   );
   Workout copyWithCompanion(WorkoutsCompanion data) {
     return Workout(
@@ -1924,6 +2011,7 @@ class Workout extends DataClass implements Insertable<Workout> {
           ? data.finishedAt.value
           : this.finishedAt,
       note: data.note.present ? data.note.value : this.note,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
     );
   }
 
@@ -1935,14 +2023,15 @@ class Workout extends DataClass implements Insertable<Workout> {
           ..write('name: $name, ')
           ..write('startedAt: $startedAt, ')
           ..write('finishedAt: $finishedAt, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('profileId: $profileId')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(id, routineId, name, startedAt, finishedAt, note);
+      Object.hash(id, routineId, name, startedAt, finishedAt, note, profileId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1952,7 +2041,8 @@ class Workout extends DataClass implements Insertable<Workout> {
           other.name == this.name &&
           other.startedAt == this.startedAt &&
           other.finishedAt == this.finishedAt &&
-          other.note == this.note);
+          other.note == this.note &&
+          other.profileId == this.profileId);
 }
 
 class WorkoutsCompanion extends UpdateCompanion<Workout> {
@@ -1962,6 +2052,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
   final Value<DateTime> startedAt;
   final Value<DateTime?> finishedAt;
   final Value<String?> note;
+  final Value<String?> profileId;
   final Value<int> rowid;
   const WorkoutsCompanion({
     this.id = const Value.absent(),
@@ -1970,6 +2061,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     this.startedAt = const Value.absent(),
     this.finishedAt = const Value.absent(),
     this.note = const Value.absent(),
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   WorkoutsCompanion.insert({
@@ -1979,6 +2071,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     required DateTime startedAt,
     this.finishedAt = const Value.absent(),
     this.note = const Value.absent(),
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -1990,6 +2083,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     Expression<DateTime>? startedAt,
     Expression<DateTime>? finishedAt,
     Expression<String>? note,
+    Expression<String>? profileId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1999,6 +2093,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
       if (startedAt != null) 'started_at': startedAt,
       if (finishedAt != null) 'finished_at': finishedAt,
       if (note != null) 'note': note,
+      if (profileId != null) 'profile_id': profileId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2010,6 +2105,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     Value<DateTime>? startedAt,
     Value<DateTime?>? finishedAt,
     Value<String?>? note,
+    Value<String?>? profileId,
     Value<int>? rowid,
   }) {
     return WorkoutsCompanion(
@@ -2019,6 +2115,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
       startedAt: startedAt ?? this.startedAt,
       finishedAt: finishedAt ?? this.finishedAt,
       note: note ?? this.note,
+      profileId: profileId ?? this.profileId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2044,6 +2141,9 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2059,6 +2159,7 @@ class WorkoutsCompanion extends UpdateCompanion<Workout> {
           ..write('startedAt: $startedAt, ')
           ..write('finishedAt: $finishedAt, ')
           ..write('note: $note, ')
+          ..write('profileId: $profileId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2853,6 +2954,28 @@ class $UnlockedAchievementsTable extends UnlockedAchievements
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _achievementIdMeta = const VerificationMeta(
+    'achievementId',
+  );
+  @override
+  late final GeneratedColumn<String> achievementId = GeneratedColumn<String>(
+    'achievement_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _unlockedAtMeta = const VerificationMeta(
     'unlockedAt',
   );
@@ -2878,7 +3001,13 @@ class $UnlockedAchievementsTable extends UnlockedAchievements
     defaultValue: const Constant(false),
   );
   @override
-  List<GeneratedColumn> get $columns => [id, unlockedAt, seen];
+  List<GeneratedColumn> get $columns => [
+    id,
+    achievementId,
+    profileId,
+    unlockedAt,
+    seen,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2895,6 +3024,21 @@ class $UnlockedAchievementsTable extends UnlockedAchievements
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
       context.missing(_idMeta);
+    }
+    if (data.containsKey('achievement_id')) {
+      context.handle(
+        _achievementIdMeta,
+        achievementId.isAcceptableOrUnknown(
+          data['achievement_id']!,
+          _achievementIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
     }
     if (data.containsKey('unlocked_at')) {
       context.handle(
@@ -2923,6 +3067,14 @@ class $UnlockedAchievementsTable extends UnlockedAchievements
         DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
+      achievementId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}achievement_id'],
+      ),
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      ),
       unlockedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}unlocked_at'],
@@ -2943,12 +3095,18 @@ class $UnlockedAchievementsTable extends UnlockedAchievements
 class UnlockedAchievement extends DataClass
     implements Insertable<UnlockedAchievement> {
   final String id;
+
+  /// ID aus `Achievements.all` (v2).
+  final String? achievementId;
+  final String? profileId;
   final DateTime unlockedAt;
 
   /// In der App schon gezeigt (Hinweis „neu“).
   final bool seen;
   const UnlockedAchievement({
     required this.id,
+    this.achievementId,
+    this.profileId,
     required this.unlockedAt,
     required this.seen,
   });
@@ -2956,6 +3114,12 @@ class UnlockedAchievement extends DataClass
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
+    if (!nullToAbsent || achievementId != null) {
+      map['achievement_id'] = Variable<String>(achievementId);
+    }
+    if (!nullToAbsent || profileId != null) {
+      map['profile_id'] = Variable<String>(profileId);
+    }
     map['unlocked_at'] = Variable<DateTime>(unlockedAt);
     map['seen'] = Variable<bool>(seen);
     return map;
@@ -2964,6 +3128,12 @@ class UnlockedAchievement extends DataClass
   UnlockedAchievementsCompanion toCompanion(bool nullToAbsent) {
     return UnlockedAchievementsCompanion(
       id: Value(id),
+      achievementId: achievementId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(achievementId),
+      profileId: profileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profileId),
       unlockedAt: Value(unlockedAt),
       seen: Value(seen),
     );
@@ -2976,6 +3146,8 @@ class UnlockedAchievement extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return UnlockedAchievement(
       id: serializer.fromJson<String>(json['id']),
+      achievementId: serializer.fromJson<String?>(json['achievementId']),
+      profileId: serializer.fromJson<String?>(json['profileId']),
       unlockedAt: serializer.fromJson<DateTime>(json['unlockedAt']),
       seen: serializer.fromJson<bool>(json['seen']),
     );
@@ -2985,6 +3157,8 @@ class UnlockedAchievement extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
+      'achievementId': serializer.toJson<String?>(achievementId),
+      'profileId': serializer.toJson<String?>(profileId),
       'unlockedAt': serializer.toJson<DateTime>(unlockedAt),
       'seen': serializer.toJson<bool>(seen),
     };
@@ -2992,16 +3166,26 @@ class UnlockedAchievement extends DataClass
 
   UnlockedAchievement copyWith({
     String? id,
+    Value<String?> achievementId = const Value.absent(),
+    Value<String?> profileId = const Value.absent(),
     DateTime? unlockedAt,
     bool? seen,
   }) => UnlockedAchievement(
     id: id ?? this.id,
+    achievementId: achievementId.present
+        ? achievementId.value
+        : this.achievementId,
+    profileId: profileId.present ? profileId.value : this.profileId,
     unlockedAt: unlockedAt ?? this.unlockedAt,
     seen: seen ?? this.seen,
   );
   UnlockedAchievement copyWithCompanion(UnlockedAchievementsCompanion data) {
     return UnlockedAchievement(
       id: data.id.present ? data.id.value : this.id,
+      achievementId: data.achievementId.present
+          ? data.achievementId.value
+          : this.achievementId,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
       unlockedAt: data.unlockedAt.present
           ? data.unlockedAt.value
           : this.unlockedAt,
@@ -3013,6 +3197,8 @@ class UnlockedAchievement extends DataClass
   String toString() {
     return (StringBuffer('UnlockedAchievement(')
           ..write('id: $id, ')
+          ..write('achievementId: $achievementId, ')
+          ..write('profileId: $profileId, ')
           ..write('unlockedAt: $unlockedAt, ')
           ..write('seen: $seen')
           ..write(')'))
@@ -3020,12 +3206,15 @@ class UnlockedAchievement extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(id, unlockedAt, seen);
+  int get hashCode =>
+      Object.hash(id, achievementId, profileId, unlockedAt, seen);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is UnlockedAchievement &&
           other.id == this.id &&
+          other.achievementId == this.achievementId &&
+          other.profileId == this.profileId &&
           other.unlockedAt == this.unlockedAt &&
           other.seen == this.seen);
 }
@@ -3033,17 +3222,23 @@ class UnlockedAchievement extends DataClass
 class UnlockedAchievementsCompanion
     extends UpdateCompanion<UnlockedAchievement> {
   final Value<String> id;
+  final Value<String?> achievementId;
+  final Value<String?> profileId;
   final Value<DateTime> unlockedAt;
   final Value<bool> seen;
   final Value<int> rowid;
   const UnlockedAchievementsCompanion({
     this.id = const Value.absent(),
+    this.achievementId = const Value.absent(),
+    this.profileId = const Value.absent(),
     this.unlockedAt = const Value.absent(),
     this.seen = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   UnlockedAchievementsCompanion.insert({
     required String id,
+    this.achievementId = const Value.absent(),
+    this.profileId = const Value.absent(),
     required DateTime unlockedAt,
     this.seen = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -3051,12 +3246,16 @@ class UnlockedAchievementsCompanion
        unlockedAt = Value(unlockedAt);
   static Insertable<UnlockedAchievement> custom({
     Expression<String>? id,
+    Expression<String>? achievementId,
+    Expression<String>? profileId,
     Expression<DateTime>? unlockedAt,
     Expression<bool>? seen,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (achievementId != null) 'achievement_id': achievementId,
+      if (profileId != null) 'profile_id': profileId,
       if (unlockedAt != null) 'unlocked_at': unlockedAt,
       if (seen != null) 'seen': seen,
       if (rowid != null) 'rowid': rowid,
@@ -3065,12 +3264,16 @@ class UnlockedAchievementsCompanion
 
   UnlockedAchievementsCompanion copyWith({
     Value<String>? id,
+    Value<String?>? achievementId,
+    Value<String?>? profileId,
     Value<DateTime>? unlockedAt,
     Value<bool>? seen,
     Value<int>? rowid,
   }) {
     return UnlockedAchievementsCompanion(
       id: id ?? this.id,
+      achievementId: achievementId ?? this.achievementId,
+      profileId: profileId ?? this.profileId,
       unlockedAt: unlockedAt ?? this.unlockedAt,
       seen: seen ?? this.seen,
       rowid: rowid ?? this.rowid,
@@ -3082,6 +3285,12 @@ class UnlockedAchievementsCompanion
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<String>(id.value);
+    }
+    if (achievementId.present) {
+      map['achievement_id'] = Variable<String>(achievementId.value);
+    }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
     }
     if (unlockedAt.present) {
       map['unlocked_at'] = Variable<DateTime>(unlockedAt.value);
@@ -3099,6 +3308,8 @@ class UnlockedAchievementsCompanion
   String toString() {
     return (StringBuffer('UnlockedAchievementsCompanion(')
           ..write('id: $id, ')
+          ..write('achievementId: $achievementId, ')
+          ..write('profileId: $profileId, ')
           ..write('unlockedAt: $unlockedAt, ')
           ..write('seen: $seen, ')
           ..write('rowid: $rowid')
@@ -3175,6 +3386,17 @@ class $PersonalRecordsTable extends PersonalRecords
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3183,6 +3405,7 @@ class $PersonalRecordsTable extends PersonalRecords
     value,
     previous,
     achievedAt,
+    profileId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3239,6 +3462,12 @@ class $PersonalRecordsTable extends PersonalRecords
     } else if (isInserting) {
       context.missing(_achievedAtMeta);
     }
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    }
     return context;
   }
 
@@ -3272,6 +3501,10 @@ class $PersonalRecordsTable extends PersonalRecords
         DriftSqlType.dateTime,
         data['${effectivePrefix}achieved_at'],
       )!,
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      ),
     );
   }
 
@@ -3290,6 +3523,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
   final double value;
   final double? previous;
   final DateTime achievedAt;
+  final String? profileId;
   const PersonalRecord({
     required this.id,
     required this.exerciseId,
@@ -3297,6 +3531,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
     required this.value,
     this.previous,
     required this.achievedAt,
+    this.profileId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3309,6 +3544,9 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
       map['previous'] = Variable<double>(previous);
     }
     map['achieved_at'] = Variable<DateTime>(achievedAt);
+    if (!nullToAbsent || profileId != null) {
+      map['profile_id'] = Variable<String>(profileId);
+    }
     return map;
   }
 
@@ -3322,6 +3560,9 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
           ? const Value.absent()
           : Value(previous),
       achievedAt: Value(achievedAt),
+      profileId: profileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(profileId),
     );
   }
 
@@ -3337,6 +3578,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
       value: serializer.fromJson<double>(json['value']),
       previous: serializer.fromJson<double?>(json['previous']),
       achievedAt: serializer.fromJson<DateTime>(json['achievedAt']),
+      profileId: serializer.fromJson<String?>(json['profileId']),
     );
   }
   @override
@@ -3349,6 +3591,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
       'value': serializer.toJson<double>(value),
       'previous': serializer.toJson<double?>(previous),
       'achievedAt': serializer.toJson<DateTime>(achievedAt),
+      'profileId': serializer.toJson<String?>(profileId),
     };
   }
 
@@ -3359,6 +3602,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
     double? value,
     Value<double?> previous = const Value.absent(),
     DateTime? achievedAt,
+    Value<String?> profileId = const Value.absent(),
   }) => PersonalRecord(
     id: id ?? this.id,
     exerciseId: exerciseId ?? this.exerciseId,
@@ -3366,6 +3610,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
     value: value ?? this.value,
     previous: previous.present ? previous.value : this.previous,
     achievedAt: achievedAt ?? this.achievedAt,
+    profileId: profileId.present ? profileId.value : this.profileId,
   );
   PersonalRecord copyWithCompanion(PersonalRecordsCompanion data) {
     return PersonalRecord(
@@ -3379,6 +3624,7 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
       achievedAt: data.achievedAt.present
           ? data.achievedAt.value
           : this.achievedAt,
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
     );
   }
 
@@ -3390,14 +3636,22 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
           ..write('workoutId: $workoutId, ')
           ..write('value: $value, ')
           ..write('previous: $previous, ')
-          ..write('achievedAt: $achievedAt')
+          ..write('achievedAt: $achievedAt, ')
+          ..write('profileId: $profileId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, exerciseId, workoutId, value, previous, achievedAt);
+  int get hashCode => Object.hash(
+    id,
+    exerciseId,
+    workoutId,
+    value,
+    previous,
+    achievedAt,
+    profileId,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3407,7 +3661,8 @@ class PersonalRecord extends DataClass implements Insertable<PersonalRecord> {
           other.workoutId == this.workoutId &&
           other.value == this.value &&
           other.previous == this.previous &&
-          other.achievedAt == this.achievedAt);
+          other.achievedAt == this.achievedAt &&
+          other.profileId == this.profileId);
 }
 
 class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
@@ -3417,6 +3672,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
   final Value<double> value;
   final Value<double?> previous;
   final Value<DateTime> achievedAt;
+  final Value<String?> profileId;
   final Value<int> rowid;
   const PersonalRecordsCompanion({
     this.id = const Value.absent(),
@@ -3425,6 +3681,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
     this.value = const Value.absent(),
     this.previous = const Value.absent(),
     this.achievedAt = const Value.absent(),
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PersonalRecordsCompanion.insert({
@@ -3434,6 +3691,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
     required double value,
     this.previous = const Value.absent(),
     required DateTime achievedAt,
+    this.profileId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        exerciseId = Value(exerciseId),
@@ -3447,6 +3705,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
     Expression<double>? value,
     Expression<double>? previous,
     Expression<DateTime>? achievedAt,
+    Expression<String>? profileId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3456,6 +3715,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
       if (value != null) 'value': value,
       if (previous != null) 'previous': previous,
       if (achievedAt != null) 'achieved_at': achievedAt,
+      if (profileId != null) 'profile_id': profileId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3467,6 +3727,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
     Value<double>? value,
     Value<double?>? previous,
     Value<DateTime>? achievedAt,
+    Value<String?>? profileId,
     Value<int>? rowid,
   }) {
     return PersonalRecordsCompanion(
@@ -3476,6 +3737,7 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
       value: value ?? this.value,
       previous: previous ?? this.previous,
       achievedAt: achievedAt ?? this.achievedAt,
+      profileId: profileId ?? this.profileId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3501,6 +3763,9 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
     if (achievedAt.present) {
       map['achieved_at'] = Variable<DateTime>(achievedAt.value);
     }
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3516,6 +3781,1260 @@ class PersonalRecordsCompanion extends UpdateCompanion<PersonalRecord> {
           ..write('value: $value, ')
           ..write('previous: $previous, ')
           ..write('achievedAt: $achievedAt, ')
+          ..write('profileId: $profileId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProfilesTable extends Profiles with TableInfo<$ProfilesTable, Profile> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _shortMeta = const VerificationMeta('short');
+  @override
+  late final GeneratedColumn<String> short = GeneratedColumn<String>(
+    'short',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _colorMeta = const VerificationMeta('color');
+  @override
+  late final GeneratedColumn<String> color = GeneratedColumn<String>(
+    'color',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('adult'),
+  );
+  static const VerificationMeta _birthYearMeta = const VerificationMeta(
+    'birthYear',
+  );
+  @override
+  late final GeneratedColumn<int> birthYear = GeneratedColumn<int>(
+    'birth_year',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _managedByMeta = const VerificationMeta(
+    'managedBy',
+  );
+  @override
+  late final GeneratedColumn<String> managedBy = GeneratedColumn<String>(
+    'managed_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _extraMeta = const VerificationMeta('extra');
+  @override
+  late final GeneratedColumn<String> extra = GeneratedColumn<String>(
+    'extra',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    short,
+    color,
+    kind,
+    birthYear,
+    userId,
+    managedBy,
+    extra,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'profiles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Profile> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('short')) {
+      context.handle(
+        _shortMeta,
+        short.isAcceptableOrUnknown(data['short']!, _shortMeta),
+      );
+    }
+    if (data.containsKey('color')) {
+      context.handle(
+        _colorMeta,
+        color.isAcceptableOrUnknown(data['color']!, _colorMeta),
+      );
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    }
+    if (data.containsKey('birth_year')) {
+      context.handle(
+        _birthYearMeta,
+        birthYear.isAcceptableOrUnknown(data['birth_year']!, _birthYearMeta),
+      );
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    }
+    if (data.containsKey('managed_by')) {
+      context.handle(
+        _managedByMeta,
+        managedBy.isAcceptableOrUnknown(data['managed_by']!, _managedByMeta),
+      );
+    }
+    if (data.containsKey('extra')) {
+      context.handle(
+        _extraMeta,
+        extra.isAcceptableOrUnknown(data['extra']!, _extraMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Profile map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Profile(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      short: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}short'],
+      )!,
+      color: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}color'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      birthYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}birth_year'],
+      ),
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      ),
+      managedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}managed_by'],
+      )!,
+      extra: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extra'],
+      )!,
+    );
+  }
+
+  @override
+  $ProfilesTable createAlias(String alias) {
+    return $ProfilesTable(attachedDatabase, alias);
+  }
+}
+
+class Profile extends DataClass implements Insertable<Profile> {
+  final String id;
+  final String name;
+
+  /// Kürzel für Avatare (z. B. „MA“); leer = aus dem Namen.
+  final String short;
+
+  /// Farbe als „#RRGGBB“ (leer = automatisch).
+  final String color;
+
+  /// `adult` | `child` | `pet`.
+  final String kind;
+  final int? birthYear;
+
+  /// Konto des Hubs, wenn das Profil eine Person mit eigenem Konto ist.
+  final String? userId;
+
+  /// JSON-Liste der Konten, die ein verwaltetes Profil bearbeiten dürfen.
+  final String managedBy;
+
+  /// Unbekannte Felder anderer Apps (JSON) – unverändert weitergeben.
+  final String extra;
+  const Profile({
+    required this.id,
+    required this.name,
+    required this.short,
+    required this.color,
+    required this.kind,
+    this.birthYear,
+    this.userId,
+    required this.managedBy,
+    required this.extra,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['short'] = Variable<String>(short);
+    map['color'] = Variable<String>(color);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || birthYear != null) {
+      map['birth_year'] = Variable<int>(birthYear);
+    }
+    if (!nullToAbsent || userId != null) {
+      map['user_id'] = Variable<String>(userId);
+    }
+    map['managed_by'] = Variable<String>(managedBy);
+    map['extra'] = Variable<String>(extra);
+    return map;
+  }
+
+  ProfilesCompanion toCompanion(bool nullToAbsent) {
+    return ProfilesCompanion(
+      id: Value(id),
+      name: Value(name),
+      short: Value(short),
+      color: Value(color),
+      kind: Value(kind),
+      birthYear: birthYear == null && nullToAbsent
+          ? const Value.absent()
+          : Value(birthYear),
+      userId: userId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userId),
+      managedBy: Value(managedBy),
+      extra: Value(extra),
+    );
+  }
+
+  factory Profile.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Profile(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      short: serializer.fromJson<String>(json['short']),
+      color: serializer.fromJson<String>(json['color']),
+      kind: serializer.fromJson<String>(json['kind']),
+      birthYear: serializer.fromJson<int?>(json['birthYear']),
+      userId: serializer.fromJson<String?>(json['userId']),
+      managedBy: serializer.fromJson<String>(json['managedBy']),
+      extra: serializer.fromJson<String>(json['extra']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'short': serializer.toJson<String>(short),
+      'color': serializer.toJson<String>(color),
+      'kind': serializer.toJson<String>(kind),
+      'birthYear': serializer.toJson<int?>(birthYear),
+      'userId': serializer.toJson<String?>(userId),
+      'managedBy': serializer.toJson<String>(managedBy),
+      'extra': serializer.toJson<String>(extra),
+    };
+  }
+
+  Profile copyWith({
+    String? id,
+    String? name,
+    String? short,
+    String? color,
+    String? kind,
+    Value<int?> birthYear = const Value.absent(),
+    Value<String?> userId = const Value.absent(),
+    String? managedBy,
+    String? extra,
+  }) => Profile(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    short: short ?? this.short,
+    color: color ?? this.color,
+    kind: kind ?? this.kind,
+    birthYear: birthYear.present ? birthYear.value : this.birthYear,
+    userId: userId.present ? userId.value : this.userId,
+    managedBy: managedBy ?? this.managedBy,
+    extra: extra ?? this.extra,
+  );
+  Profile copyWithCompanion(ProfilesCompanion data) {
+    return Profile(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      short: data.short.present ? data.short.value : this.short,
+      color: data.color.present ? data.color.value : this.color,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      birthYear: data.birthYear.present ? data.birthYear.value : this.birthYear,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      managedBy: data.managedBy.present ? data.managedBy.value : this.managedBy,
+      extra: data.extra.present ? data.extra.value : this.extra,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Profile(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('short: $short, ')
+          ..write('color: $color, ')
+          ..write('kind: $kind, ')
+          ..write('birthYear: $birthYear, ')
+          ..write('userId: $userId, ')
+          ..write('managedBy: $managedBy, ')
+          ..write('extra: $extra')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    short,
+    color,
+    kind,
+    birthYear,
+    userId,
+    managedBy,
+    extra,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Profile &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.short == this.short &&
+          other.color == this.color &&
+          other.kind == this.kind &&
+          other.birthYear == this.birthYear &&
+          other.userId == this.userId &&
+          other.managedBy == this.managedBy &&
+          other.extra == this.extra);
+}
+
+class ProfilesCompanion extends UpdateCompanion<Profile> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> short;
+  final Value<String> color;
+  final Value<String> kind;
+  final Value<int?> birthYear;
+  final Value<String?> userId;
+  final Value<String> managedBy;
+  final Value<String> extra;
+  final Value<int> rowid;
+  const ProfilesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.short = const Value.absent(),
+    this.color = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.birthYear = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.managedBy = const Value.absent(),
+    this.extra = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProfilesCompanion.insert({
+    required String id,
+    required String name,
+    this.short = const Value.absent(),
+    this.color = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.birthYear = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.managedBy = const Value.absent(),
+    this.extra = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name);
+  static Insertable<Profile> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? short,
+    Expression<String>? color,
+    Expression<String>? kind,
+    Expression<int>? birthYear,
+    Expression<String>? userId,
+    Expression<String>? managedBy,
+    Expression<String>? extra,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (short != null) 'short': short,
+      if (color != null) 'color': color,
+      if (kind != null) 'kind': kind,
+      if (birthYear != null) 'birth_year': birthYear,
+      if (userId != null) 'user_id': userId,
+      if (managedBy != null) 'managed_by': managedBy,
+      if (extra != null) 'extra': extra,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProfilesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? short,
+    Value<String>? color,
+    Value<String>? kind,
+    Value<int?>? birthYear,
+    Value<String?>? userId,
+    Value<String>? managedBy,
+    Value<String>? extra,
+    Value<int>? rowid,
+  }) {
+    return ProfilesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      short: short ?? this.short,
+      color: color ?? this.color,
+      kind: kind ?? this.kind,
+      birthYear: birthYear ?? this.birthYear,
+      userId: userId ?? this.userId,
+      managedBy: managedBy ?? this.managedBy,
+      extra: extra ?? this.extra,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (short.present) {
+      map['short'] = Variable<String>(short.value);
+    }
+    if (color.present) {
+      map['color'] = Variable<String>(color.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (birthYear.present) {
+      map['birth_year'] = Variable<int>(birthYear.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (managedBy.present) {
+      map['managed_by'] = Variable<String>(managedBy.value);
+    }
+    if (extra.present) {
+      map['extra'] = Variable<String>(extra.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProfilesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('short: $short, ')
+          ..write('color: $color, ')
+          ..write('kind: $kind, ')
+          ..write('birthYear: $birthYear, ')
+          ..write('userId: $userId, ')
+          ..write('managedBy: $managedBy, ')
+          ..write('extra: $extra, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HubMetaTable extends HubMeta with TableInfo<$HubMetaTable, HubMetaData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HubMetaTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _collectionMeta = const VerificationMeta(
+    'collection',
+  );
+  @override
+  late final GeneratedColumn<String> collection = GeneratedColumn<String>(
+    'collection',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hlcMeta = const VerificationMeta('hlc');
+  @override
+  late final GeneratedColumn<int> hlc = GeneratedColumn<int>(
+    'hlc',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _revMeta = const VerificationMeta('rev');
+  @override
+  late final GeneratedColumn<int> rev = GeneratedColumn<int>(
+    'rev',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dirtyMeta = const VerificationMeta('dirty');
+  @override
+  late final GeneratedColumn<bool> dirty = GeneratedColumn<bool>(
+    'dirty',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("dirty" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _nodeMeta = const VerificationMeta('node');
+  @override
+  late final GeneratedColumn<String> node = GeneratedColumn<String>(
+    'node',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _deletedMeta = const VerificationMeta(
+    'deleted',
+  );
+  @override
+  late final GeneratedColumn<bool> deleted = GeneratedColumn<bool>(
+    'deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    collection,
+    key,
+    hlc,
+    rev,
+    dirty,
+    node,
+    deleted,
+    data,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hub_meta';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HubMetaData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('collection')) {
+      context.handle(
+        _collectionMeta,
+        collection.isAcceptableOrUnknown(data['collection']!, _collectionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_collectionMeta);
+    }
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('hlc')) {
+      context.handle(
+        _hlcMeta,
+        hlc.isAcceptableOrUnknown(data['hlc']!, _hlcMeta),
+      );
+    }
+    if (data.containsKey('rev')) {
+      context.handle(
+        _revMeta,
+        rev.isAcceptableOrUnknown(data['rev']!, _revMeta),
+      );
+    }
+    if (data.containsKey('dirty')) {
+      context.handle(
+        _dirtyMeta,
+        dirty.isAcceptableOrUnknown(data['dirty']!, _dirtyMeta),
+      );
+    }
+    if (data.containsKey('node')) {
+      context.handle(
+        _nodeMeta,
+        node.isAcceptableOrUnknown(data['node']!, _nodeMeta),
+      );
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(
+        _deletedMeta,
+        deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta),
+      );
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {collection, key};
+  @override
+  HubMetaData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HubMetaData(
+      collection: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}collection'],
+      )!,
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      hlc: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}hlc'],
+      )!,
+      rev: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rev'],
+      )!,
+      dirty: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}dirty'],
+      )!,
+      node: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}node'],
+      )!,
+      deleted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}deleted'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      ),
+    );
+  }
+
+  @override
+  $HubMetaTable createAlias(String alias) {
+    return $HubMetaTable(attachedDatabase, alias);
+  }
+}
+
+class HubMetaData extends DataClass implements Insertable<HubMetaData> {
+  final String collection;
+  final String key;
+  final int hlc;
+  final int rev;
+  final bool dirty;
+
+  /// Gerät der letzten Änderung; leer = dieses Gerät.
+  final String node;
+  final bool deleted;
+  final String? data;
+  const HubMetaData({
+    required this.collection,
+    required this.key,
+    required this.hlc,
+    required this.rev,
+    required this.dirty,
+    required this.node,
+    required this.deleted,
+    this.data,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['collection'] = Variable<String>(collection);
+    map['key'] = Variable<String>(key);
+    map['hlc'] = Variable<int>(hlc);
+    map['rev'] = Variable<int>(rev);
+    map['dirty'] = Variable<bool>(dirty);
+    map['node'] = Variable<String>(node);
+    map['deleted'] = Variable<bool>(deleted);
+    if (!nullToAbsent || data != null) {
+      map['data'] = Variable<String>(data);
+    }
+    return map;
+  }
+
+  HubMetaCompanion toCompanion(bool nullToAbsent) {
+    return HubMetaCompanion(
+      collection: Value(collection),
+      key: Value(key),
+      hlc: Value(hlc),
+      rev: Value(rev),
+      dirty: Value(dirty),
+      node: Value(node),
+      deleted: Value(deleted),
+      data: data == null && nullToAbsent ? const Value.absent() : Value(data),
+    );
+  }
+
+  factory HubMetaData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HubMetaData(
+      collection: serializer.fromJson<String>(json['collection']),
+      key: serializer.fromJson<String>(json['key']),
+      hlc: serializer.fromJson<int>(json['hlc']),
+      rev: serializer.fromJson<int>(json['rev']),
+      dirty: serializer.fromJson<bool>(json['dirty']),
+      node: serializer.fromJson<String>(json['node']),
+      deleted: serializer.fromJson<bool>(json['deleted']),
+      data: serializer.fromJson<String?>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'collection': serializer.toJson<String>(collection),
+      'key': serializer.toJson<String>(key),
+      'hlc': serializer.toJson<int>(hlc),
+      'rev': serializer.toJson<int>(rev),
+      'dirty': serializer.toJson<bool>(dirty),
+      'node': serializer.toJson<String>(node),
+      'deleted': serializer.toJson<bool>(deleted),
+      'data': serializer.toJson<String?>(data),
+    };
+  }
+
+  HubMetaData copyWith({
+    String? collection,
+    String? key,
+    int? hlc,
+    int? rev,
+    bool? dirty,
+    String? node,
+    bool? deleted,
+    Value<String?> data = const Value.absent(),
+  }) => HubMetaData(
+    collection: collection ?? this.collection,
+    key: key ?? this.key,
+    hlc: hlc ?? this.hlc,
+    rev: rev ?? this.rev,
+    dirty: dirty ?? this.dirty,
+    node: node ?? this.node,
+    deleted: deleted ?? this.deleted,
+    data: data.present ? data.value : this.data,
+  );
+  HubMetaData copyWithCompanion(HubMetaCompanion data) {
+    return HubMetaData(
+      collection: data.collection.present
+          ? data.collection.value
+          : this.collection,
+      key: data.key.present ? data.key.value : this.key,
+      hlc: data.hlc.present ? data.hlc.value : this.hlc,
+      rev: data.rev.present ? data.rev.value : this.rev,
+      dirty: data.dirty.present ? data.dirty.value : this.dirty,
+      node: data.node.present ? data.node.value : this.node,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HubMetaData(')
+          ..write('collection: $collection, ')
+          ..write('key: $key, ')
+          ..write('hlc: $hlc, ')
+          ..write('rev: $rev, ')
+          ..write('dirty: $dirty, ')
+          ..write('node: $node, ')
+          ..write('deleted: $deleted, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(collection, key, hlc, rev, dirty, node, deleted, data);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HubMetaData &&
+          other.collection == this.collection &&
+          other.key == this.key &&
+          other.hlc == this.hlc &&
+          other.rev == this.rev &&
+          other.dirty == this.dirty &&
+          other.node == this.node &&
+          other.deleted == this.deleted &&
+          other.data == this.data);
+}
+
+class HubMetaCompanion extends UpdateCompanion<HubMetaData> {
+  final Value<String> collection;
+  final Value<String> key;
+  final Value<int> hlc;
+  final Value<int> rev;
+  final Value<bool> dirty;
+  final Value<String> node;
+  final Value<bool> deleted;
+  final Value<String?> data;
+  final Value<int> rowid;
+  const HubMetaCompanion({
+    this.collection = const Value.absent(),
+    this.key = const Value.absent(),
+    this.hlc = const Value.absent(),
+    this.rev = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.node = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.data = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HubMetaCompanion.insert({
+    required String collection,
+    required String key,
+    this.hlc = const Value.absent(),
+    this.rev = const Value.absent(),
+    this.dirty = const Value.absent(),
+    this.node = const Value.absent(),
+    this.deleted = const Value.absent(),
+    this.data = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : collection = Value(collection),
+       key = Value(key);
+  static Insertable<HubMetaData> custom({
+    Expression<String>? collection,
+    Expression<String>? key,
+    Expression<int>? hlc,
+    Expression<int>? rev,
+    Expression<bool>? dirty,
+    Expression<String>? node,
+    Expression<bool>? deleted,
+    Expression<String>? data,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (collection != null) 'collection': collection,
+      if (key != null) 'key': key,
+      if (hlc != null) 'hlc': hlc,
+      if (rev != null) 'rev': rev,
+      if (dirty != null) 'dirty': dirty,
+      if (node != null) 'node': node,
+      if (deleted != null) 'deleted': deleted,
+      if (data != null) 'data': data,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HubMetaCompanion copyWith({
+    Value<String>? collection,
+    Value<String>? key,
+    Value<int>? hlc,
+    Value<int>? rev,
+    Value<bool>? dirty,
+    Value<String>? node,
+    Value<bool>? deleted,
+    Value<String?>? data,
+    Value<int>? rowid,
+  }) {
+    return HubMetaCompanion(
+      collection: collection ?? this.collection,
+      key: key ?? this.key,
+      hlc: hlc ?? this.hlc,
+      rev: rev ?? this.rev,
+      dirty: dirty ?? this.dirty,
+      node: node ?? this.node,
+      deleted: deleted ?? this.deleted,
+      data: data ?? this.data,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (collection.present) {
+      map['collection'] = Variable<String>(collection.value);
+    }
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (hlc.present) {
+      map['hlc'] = Variable<int>(hlc.value);
+    }
+    if (rev.present) {
+      map['rev'] = Variable<int>(rev.value);
+    }
+    if (dirty.present) {
+      map['dirty'] = Variable<bool>(dirty.value);
+    }
+    if (node.present) {
+      map['node'] = Variable<String>(node.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<bool>(deleted.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HubMetaCompanion(')
+          ..write('collection: $collection, ')
+          ..write('key: $key, ')
+          ..write('hlc: $hlc, ')
+          ..write('rev: $rev, ')
+          ..write('dirty: $dirty, ')
+          ..write('node: $node, ')
+          ..write('deleted: $deleted, ')
+          ..write('data: $data, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HubKvTable extends HubKv with TableInfo<$HubKvTable, HubKvData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HubKvTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, value];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'hub_kv';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HubKvData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  HubKvData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HubKvData(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+    );
+  }
+
+  @override
+  $HubKvTable createAlias(String alias) {
+    return $HubKvTable(attachedDatabase, alias);
+  }
+}
+
+class HubKvData extends DataClass implements Insertable<HubKvData> {
+  final String key;
+  final String value;
+  const HubKvData({required this.key, required this.value});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    map['value'] = Variable<String>(value);
+    return map;
+  }
+
+  HubKvCompanion toCompanion(bool nullToAbsent) {
+    return HubKvCompanion(key: Value(key), value: Value(value));
+  }
+
+  factory HubKvData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HubKvData(
+      key: serializer.fromJson<String>(json['key']),
+      value: serializer.fromJson<String>(json['value']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'value': serializer.toJson<String>(value),
+    };
+  }
+
+  HubKvData copyWith({String? key, String? value}) =>
+      HubKvData(key: key ?? this.key, value: value ?? this.value);
+  HubKvData copyWithCompanion(HubKvCompanion data) {
+    return HubKvData(
+      key: data.key.present ? data.key.value : this.key,
+      value: data.value.present ? data.value.value : this.value,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HubKvData(')
+          ..write('key: $key, ')
+          ..write('value: $value')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, value);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HubKvData &&
+          other.key == this.key &&
+          other.value == this.value);
+}
+
+class HubKvCompanion extends UpdateCompanion<HubKvData> {
+  final Value<String> key;
+  final Value<String> value;
+  final Value<int> rowid;
+  const HubKvCompanion({
+    this.key = const Value.absent(),
+    this.value = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HubKvCompanion.insert({
+    required String key,
+    required String value,
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<HubKvData> custom({
+    Expression<String>? key,
+    Expression<String>? value,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (value != null) 'value': value,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HubKvCompanion copyWith({
+    Value<String>? key,
+    Value<String>? value,
+    Value<int>? rowid,
+  }) {
+    return HubKvCompanion(
+      key: key ?? this.key,
+      value: value ?? this.value,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HubKvCompanion(')
+          ..write('key: $key, ')
+          ..write('value: $value, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3540,6 +5059,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PersonalRecordsTable personalRecords = $PersonalRecordsTable(
     this,
   );
+  late final $ProfilesTable profiles = $ProfilesTable(this);
+  late final $HubMetaTable hubMeta = $HubMetaTable(this);
+  late final $HubKvTable hubKv = $HubKvTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3553,6 +5075,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     workoutSets,
     unlockedAchievements,
     personalRecords,
+    profiles,
+    hubMeta,
+    hubKv,
   ];
 }
 
@@ -3987,6 +5512,7 @@ typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({
   Value<int> sortOrder,
   Value<bool> archived,
   required DateTime createdAt,
+  Value<String?> profileId,
   Value<int> rowid,
 });
 typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
@@ -3995,6 +5521,7 @@ typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
   Value<int> sortOrder,
   Value<bool> archived,
   Value<DateTime> createdAt,
+  Value<String?> profileId,
   Value<int> rowid,
 });
 
@@ -4029,6 +5556,11 @@ class $$RoutinesTableFilterComposer
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4066,6 +5598,11 @@ class $$RoutinesTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$RoutinesTableAnnotationComposer
@@ -4091,6 +5628,9 @@ class $$RoutinesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
 }
 
 class $$RoutinesTableTableManager
@@ -4126,6 +5666,7 @@ class $$RoutinesTableTableManager
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoutinesCompanion(
                 id: id,
@@ -4133,6 +5674,7 @@ class $$RoutinesTableTableManager
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,
+                profileId: profileId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4142,6 +5684,7 @@ class $$RoutinesTableTableManager
                 Value<int> sortOrder = const Value.absent(),
                 Value<bool> archived = const Value.absent(),
                 required DateTime createdAt,
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RoutinesCompanion.insert(
                 id: id,
@@ -4149,6 +5692,7 @@ class $$RoutinesTableTableManager
                 sortOrder: sortOrder,
                 archived: archived,
                 createdAt: createdAt,
+                profileId: profileId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4486,6 +6030,7 @@ typedef $$WorkoutsTableCreateCompanionBuilder = WorkoutsCompanion Function({
   required DateTime startedAt,
   Value<DateTime?> finishedAt,
   Value<String?> note,
+  Value<String?> profileId,
   Value<int> rowid,
 });
 typedef $$WorkoutsTableUpdateCompanionBuilder = WorkoutsCompanion Function({
@@ -4495,6 +6040,7 @@ typedef $$WorkoutsTableUpdateCompanionBuilder = WorkoutsCompanion Function({
   Value<DateTime> startedAt,
   Value<DateTime?> finishedAt,
   Value<String?> note,
+  Value<String?> profileId,
   Value<int> rowid,
 });
 
@@ -4534,6 +6080,11 @@ class $$WorkoutsTableFilterComposer
 
   ColumnFilters<String> get note => $composableBuilder(
     column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4576,6 +6127,11 @@ class $$WorkoutsTableOrderingComposer
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$WorkoutsTableAnnotationComposer
@@ -4606,6 +6162,9 @@ class $$WorkoutsTableAnnotationComposer
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
 }
 
 class $$WorkoutsTableTableManager
@@ -4642,6 +6201,7 @@ class $$WorkoutsTableTableManager
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<DateTime?> finishedAt = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutsCompanion(
                 id: id,
@@ -4650,6 +6210,7 @@ class $$WorkoutsTableTableManager
                 startedAt: startedAt,
                 finishedAt: finishedAt,
                 note: note,
+                profileId: profileId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4660,6 +6221,7 @@ class $$WorkoutsTableTableManager
                 required DateTime startedAt,
                 Value<DateTime?> finishedAt = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutsCompanion.insert(
                 id: id,
@@ -4668,6 +6230,7 @@ class $$WorkoutsTableTableManager
                 startedAt: startedAt,
                 finishedAt: finishedAt,
                 note: note,
+                profileId: profileId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -5073,6 +6636,8 @@ typedef $$WorkoutSetsTableProcessedTableManager =
 typedef $$UnlockedAchievementsTableCreateCompanionBuilder =
     UnlockedAchievementsCompanion Function({
       required String id,
+      Value<String?> achievementId,
+      Value<String?> profileId,
       required DateTime unlockedAt,
       Value<bool> seen,
       Value<int> rowid,
@@ -5080,6 +6645,8 @@ typedef $$UnlockedAchievementsTableCreateCompanionBuilder =
 typedef $$UnlockedAchievementsTableUpdateCompanionBuilder =
     UnlockedAchievementsCompanion Function({
       Value<String> id,
+      Value<String?> achievementId,
+      Value<String?> profileId,
       Value<DateTime> unlockedAt,
       Value<bool> seen,
       Value<int> rowid,
@@ -5096,6 +6663,16 @@ class $$UnlockedAchievementsTableFilterComposer
   });
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get achievementId => $composableBuilder(
+    column: $table.achievementId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5124,6 +6701,16 @@ class $$UnlockedAchievementsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get achievementId => $composableBuilder(
+    column: $table.achievementId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get unlockedAt => $composableBuilder(
     column: $table.unlockedAt,
     builder: (column) => ColumnOrderings(column),
@@ -5146,6 +6733,14 @@ class $$UnlockedAchievementsTableAnnotationComposer
   });
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get achievementId => $composableBuilder(
+    column: $table.achievementId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
 
   GeneratedColumn<DateTime> get unlockedAt => $composableBuilder(
     column: $table.unlockedAt,
@@ -5200,11 +6795,15 @@ class $$UnlockedAchievementsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
+                Value<String?> achievementId = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 Value<DateTime> unlockedAt = const Value.absent(),
                 Value<bool> seen = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UnlockedAchievementsCompanion(
                 id: id,
+                achievementId: achievementId,
+                profileId: profileId,
                 unlockedAt: unlockedAt,
                 seen: seen,
                 rowid: rowid,
@@ -5212,11 +6811,15 @@ class $$UnlockedAchievementsTableTableManager
           createCompanionCallback:
               ({
                 required String id,
+                Value<String?> achievementId = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 required DateTime unlockedAt,
                 Value<bool> seen = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => UnlockedAchievementsCompanion.insert(
                 id: id,
+                achievementId: achievementId,
+                profileId: profileId,
                 unlockedAt: unlockedAt,
                 seen: seen,
                 rowid: rowid,
@@ -5269,6 +6872,7 @@ typedef $$PersonalRecordsTableCreateCompanionBuilder =
       required double value,
       Value<double?> previous,
       required DateTime achievedAt,
+      Value<String?> profileId,
       Value<int> rowid,
     });
 typedef $$PersonalRecordsTableUpdateCompanionBuilder =
@@ -5279,6 +6883,7 @@ typedef $$PersonalRecordsTableUpdateCompanionBuilder =
       Value<double> value,
       Value<double?> previous,
       Value<DateTime> achievedAt,
+      Value<String?> profileId,
       Value<int> rowid,
     });
 
@@ -5318,6 +6923,11 @@ class $$PersonalRecordsTableFilterComposer
 
   ColumnFilters<DateTime> get achievedAt => $composableBuilder(
     column: $table.achievedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -5360,6 +6970,11 @@ class $$PersonalRecordsTableOrderingComposer
     column: $table.achievedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$PersonalRecordsTableAnnotationComposer
@@ -5392,6 +7007,9 @@ class $$PersonalRecordsTableAnnotationComposer
     column: $table.achievedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
 }
 
 class $$PersonalRecordsTableTableManager
@@ -5437,6 +7055,7 @@ class $$PersonalRecordsTableTableManager
                 Value<double> value = const Value.absent(),
                 Value<double?> previous = const Value.absent(),
                 Value<DateTime> achievedAt = const Value.absent(),
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PersonalRecordsCompanion(
                 id: id,
@@ -5445,6 +7064,7 @@ class $$PersonalRecordsTableTableManager
                 value: value,
                 previous: previous,
                 achievedAt: achievedAt,
+                profileId: profileId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5455,6 +7075,7 @@ class $$PersonalRecordsTableTableManager
                 required double value,
                 Value<double?> previous = const Value.absent(),
                 required DateTime achievedAt,
+                Value<String?> profileId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PersonalRecordsCompanion.insert(
                 id: id,
@@ -5463,6 +7084,7 @@ class $$PersonalRecordsTableTableManager
                 value: value,
                 previous: previous,
                 achievedAt: achievedAt,
+                profileId: profileId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -5499,6 +7121,679 @@ typedef $$PersonalRecordsTableProcessedTableManager =
       PersonalRecord,
       PrefetchHooks Function()
     >;
+typedef $$ProfilesTableCreateCompanionBuilder = ProfilesCompanion Function({
+  required String id,
+  required String name,
+  Value<String> short,
+  Value<String> color,
+  Value<String> kind,
+  Value<int?> birthYear,
+  Value<String?> userId,
+  Value<String> managedBy,
+  Value<String> extra,
+  Value<int> rowid,
+});
+typedef $$ProfilesTableUpdateCompanionBuilder = ProfilesCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String> short,
+  Value<String> color,
+  Value<String> kind,
+  Value<int?> birthYear,
+  Value<String?> userId,
+  Value<String> managedBy,
+  Value<String> extra,
+  Value<int> rowid,
+});
+
+class $$ProfilesTableFilterComposer
+    extends Composer<_$AppDatabase, $ProfilesTable> {
+  $$ProfilesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get short => $composableBuilder(
+    column: $table.short,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get birthYear => $composableBuilder(
+    column: $table.birthYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get managedBy => $composableBuilder(
+    column: $table.managedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extra => $composableBuilder(
+    column: $table.extra,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProfilesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProfilesTable> {
+  $$ProfilesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get short => $composableBuilder(
+    column: $table.short,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get color => $composableBuilder(
+    column: $table.color,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get birthYear => $composableBuilder(
+    column: $table.birthYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get managedBy => $composableBuilder(
+    column: $table.managedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get extra => $composableBuilder(
+    column: $table.extra,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProfilesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProfilesTable> {
+  $$ProfilesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get short =>
+      $composableBuilder(column: $table.short, builder: (column) => column);
+
+  GeneratedColumn<String> get color =>
+      $composableBuilder(column: $table.color, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<int> get birthYear =>
+      $composableBuilder(column: $table.birthYear, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get managedBy =>
+      $composableBuilder(column: $table.managedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get extra =>
+      $composableBuilder(column: $table.extra, builder: (column) => column);
+}
+
+class $$ProfilesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProfilesTable,
+          Profile,
+          $$ProfilesTableFilterComposer,
+          $$ProfilesTableOrderingComposer,
+          $$ProfilesTableAnnotationComposer,
+          $$ProfilesTableCreateCompanionBuilder,
+          $$ProfilesTableUpdateCompanionBuilder,
+          (Profile, BaseReferences<_$AppDatabase, $ProfilesTable, Profile>),
+          Profile,
+          PrefetchHooks Function()
+        > {
+  $$ProfilesTableTableManager(_$AppDatabase db, $ProfilesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProfilesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProfilesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProfilesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> short = const Value.absent(),
+                Value<String> color = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int?> birthYear = const Value.absent(),
+                Value<String?> userId = const Value.absent(),
+                Value<String> managedBy = const Value.absent(),
+                Value<String> extra = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProfilesCompanion(
+                id: id,
+                name: name,
+                short: short,
+                color: color,
+                kind: kind,
+                birthYear: birthYear,
+                userId: userId,
+                managedBy: managedBy,
+                extra: extra,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String> short = const Value.absent(),
+                Value<String> color = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<int?> birthYear = const Value.absent(),
+                Value<String?> userId = const Value.absent(),
+                Value<String> managedBy = const Value.absent(),
+                Value<String> extra = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProfilesCompanion.insert(
+                id: id,
+                name: name,
+                short: short,
+                color: color,
+                kind: kind,
+                birthYear: birthYear,
+                userId: userId,
+                managedBy: managedBy,
+                extra: extra,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProfilesTable, Profile>(table),
+                  BaseReferences<_$AppDatabase, $ProfilesTable, Profile>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProfilesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProfilesTable,
+      Profile,
+      $$ProfilesTableFilterComposer,
+      $$ProfilesTableOrderingComposer,
+      $$ProfilesTableAnnotationComposer,
+      $$ProfilesTableCreateCompanionBuilder,
+      $$ProfilesTableUpdateCompanionBuilder,
+      (Profile, BaseReferences<_$AppDatabase, $ProfilesTable, Profile>),
+      Profile,
+      PrefetchHooks Function()
+    >;
+typedef $$HubMetaTableCreateCompanionBuilder = HubMetaCompanion Function({
+  required String collection,
+  required String key,
+  Value<int> hlc,
+  Value<int> rev,
+  Value<bool> dirty,
+  Value<String> node,
+  Value<bool> deleted,
+  Value<String?> data,
+  Value<int> rowid,
+});
+typedef $$HubMetaTableUpdateCompanionBuilder = HubMetaCompanion Function({
+  Value<String> collection,
+  Value<String> key,
+  Value<int> hlc,
+  Value<int> rev,
+  Value<bool> dirty,
+  Value<String> node,
+  Value<bool> deleted,
+  Value<String?> data,
+  Value<int> rowid,
+});
+
+class $$HubMetaTableFilterComposer
+    extends Composer<_$AppDatabase, $HubMetaTable> {
+  $$HubMetaTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get collection => $composableBuilder(
+    column: $table.collection,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rev => $composableBuilder(
+    column: $table.rev,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get dirty => $composableBuilder(
+    column: $table.dirty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get node => $composableBuilder(
+    column: $table.node,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HubMetaTableOrderingComposer
+    extends Composer<_$AppDatabase, $HubMetaTable> {
+  $$HubMetaTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get collection => $composableBuilder(
+    column: $table.collection,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get hlc => $composableBuilder(
+    column: $table.hlc,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rev => $composableBuilder(
+    column: $table.rev,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get dirty => $composableBuilder(
+    column: $table.dirty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get node => $composableBuilder(
+    column: $table.node,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get deleted => $composableBuilder(
+    column: $table.deleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HubMetaTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HubMetaTable> {
+  $$HubMetaTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get collection => $composableBuilder(
+    column: $table.collection,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<int> get hlc =>
+      $composableBuilder(column: $table.hlc, builder: (column) => column);
+
+  GeneratedColumn<int> get rev =>
+      $composableBuilder(column: $table.rev, builder: (column) => column);
+
+  GeneratedColumn<bool> get dirty =>
+      $composableBuilder(column: $table.dirty, builder: (column) => column);
+
+  GeneratedColumn<String> get node =>
+      $composableBuilder(column: $table.node, builder: (column) => column);
+
+  GeneratedColumn<bool> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+}
+
+class $$HubMetaTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HubMetaTable,
+          HubMetaData,
+          $$HubMetaTableFilterComposer,
+          $$HubMetaTableOrderingComposer,
+          $$HubMetaTableAnnotationComposer,
+          $$HubMetaTableCreateCompanionBuilder,
+          $$HubMetaTableUpdateCompanionBuilder,
+          (
+            HubMetaData,
+            BaseReferences<_$AppDatabase, $HubMetaTable, HubMetaData>,
+          ),
+          HubMetaData,
+          PrefetchHooks Function()
+        > {
+  $$HubMetaTableTableManager(_$AppDatabase db, $HubMetaTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HubMetaTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HubMetaTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HubMetaTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> collection = const Value.absent(),
+                Value<String> key = const Value.absent(),
+                Value<int> hlc = const Value.absent(),
+                Value<int> rev = const Value.absent(),
+                Value<bool> dirty = const Value.absent(),
+                Value<String> node = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String?> data = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HubMetaCompanion(
+                collection: collection,
+                key: key,
+                hlc: hlc,
+                rev: rev,
+                dirty: dirty,
+                node: node,
+                deleted: deleted,
+                data: data,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String collection,
+                required String key,
+                Value<int> hlc = const Value.absent(),
+                Value<int> rev = const Value.absent(),
+                Value<bool> dirty = const Value.absent(),
+                Value<String> node = const Value.absent(),
+                Value<bool> deleted = const Value.absent(),
+                Value<String?> data = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => HubMetaCompanion.insert(
+                collection: collection,
+                key: key,
+                hlc: hlc,
+                rev: rev,
+                dirty: dirty,
+                node: node,
+                deleted: deleted,
+                data: data,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HubMetaTable, HubMetaData>(table),
+                  BaseReferences<_$AppDatabase, $HubMetaTable, HubMetaData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HubMetaTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HubMetaTable,
+      HubMetaData,
+      $$HubMetaTableFilterComposer,
+      $$HubMetaTableOrderingComposer,
+      $$HubMetaTableAnnotationComposer,
+      $$HubMetaTableCreateCompanionBuilder,
+      $$HubMetaTableUpdateCompanionBuilder,
+      (HubMetaData, BaseReferences<_$AppDatabase, $HubMetaTable, HubMetaData>),
+      HubMetaData,
+      PrefetchHooks Function()
+    >;
+typedef $$HubKvTableCreateCompanionBuilder = HubKvCompanion Function({
+  required String key,
+  required String value,
+  Value<int> rowid,
+});
+typedef $$HubKvTableUpdateCompanionBuilder = HubKvCompanion Function({
+  Value<String> key,
+  Value<String> value,
+  Value<int> rowid,
+});
+
+class $$HubKvTableFilterComposer extends Composer<_$AppDatabase, $HubKvTable> {
+  $$HubKvTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HubKvTableOrderingComposer
+    extends Composer<_$AppDatabase, $HubKvTable> {
+  $$HubKvTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HubKvTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HubKvTable> {
+  $$HubKvTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+}
+
+class $$HubKvTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $HubKvTable,
+          HubKvData,
+          $$HubKvTableFilterComposer,
+          $$HubKvTableOrderingComposer,
+          $$HubKvTableAnnotationComposer,
+          $$HubKvTableCreateCompanionBuilder,
+          $$HubKvTableUpdateCompanionBuilder,
+          (HubKvData, BaseReferences<_$AppDatabase, $HubKvTable, HubKvData>),
+          HubKvData,
+          PrefetchHooks Function()
+        > {
+  $$HubKvTableTableManager(_$AppDatabase db, $HubKvTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HubKvTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HubKvTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HubKvTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> value = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => HubKvCompanion(key: key, value: value, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            required String value,
+            Value<int> rowid = const Value.absent(),
+          }) => HubKvCompanion.insert(key: key, value: value, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$HubKvTable, HubKvData>(table),
+                  BaseReferences<_$AppDatabase, $HubKvTable, HubKvData>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HubKvTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $HubKvTable,
+      HubKvData,
+      $$HubKvTableFilterComposer,
+      $$HubKvTableOrderingComposer,
+      $$HubKvTableAnnotationComposer,
+      $$HubKvTableCreateCompanionBuilder,
+      $$HubKvTableUpdateCompanionBuilder,
+      (HubKvData, BaseReferences<_$AppDatabase, $HubKvTable, HubKvData>),
+      HubKvData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5519,4 +7814,10 @@ class $AppDatabaseManager {
       $$UnlockedAchievementsTableTableManager(_db, _db.unlockedAchievements);
   $$PersonalRecordsTableTableManager get personalRecords =>
       $$PersonalRecordsTableTableManager(_db, _db.personalRecords);
+  $$ProfilesTableTableManager get profiles =>
+      $$ProfilesTableTableManager(_db, _db.profiles);
+  $$HubMetaTableTableManager get hubMeta =>
+      $$HubMetaTableTableManager(_db, _db.hubMeta);
+  $$HubKvTableTableManager get hubKv =>
+      $$HubKvTableTableManager(_db, _db.hubKv);
 }

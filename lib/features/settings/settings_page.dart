@@ -7,6 +7,9 @@ import '../../l10n/l10n.dart';
 import '../../services/reminders.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
+import '../hub/hub_page.dart';
+import '../profiles/profiles.dart';
+import 'ai_settings.dart';
 import 'backup_section.dart';
 
 /// Einstellungen: Trainingstage, Erinnerung, Pausen-Timer, Daten.
@@ -151,6 +154,40 @@ class SettingsPage extends StatelessWidget {
                       onChanged: (v) =>
                           s.settings.setFlag(SettingKeys.restTimer, v),
                     ),
+                  ],
+                ),
+              ),
+              SectionTitle(l10n.hubTitle),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.people_outline),
+                      title: Text(l10n.profilesTitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ProfilesPage(),
+                        ),
+                      ),
+                    ),
+                    ListenableBuilder(
+                      listenable: s.hub,
+                      builder: (context, _) => ListTile(
+                        leading: const Icon(Icons.cloud_sync_outlined),
+                        title: Text(l10n.hubTitle),
+                        subtitle: Text(
+                          s.hub.connected ? l10n.hubConnected : l10n.hubOff,
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const HubPage(),
+                          ),
+                        ),
+                      ),
+                    ),
+                    AiSwitchTile(enabled: map.flag(SettingKeys.aiEnabled)),
                   ],
                 ),
               ),

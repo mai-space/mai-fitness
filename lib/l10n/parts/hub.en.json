@@ -1,0 +1,80 @@
+{
+  "hubTitle": "Family server",
+  "hubIntro": "Optional: sync your workouts through your own Mai Hub server – between your devices and with your family. Everything is end-to-end encrypted on the device; the server only sees unreadable data. Without a server, everything stays on this device.",
+  "hubOff": "Not connected",
+  "hubConnect": "Connect",
+  "hubServer": "Server address",
+  "hubServerHint": "https://hub.example.org",
+  "hubCheck": "Check",
+  "hubServerOk": "Server reachable",
+  "hubServerBad": "No compatible Mai Hub at this address.",
+  "hubModeNew": "New account",
+  "hubModeInvite": "Invitation",
+  "hubModeLink": "Link device",
+  "hubModeRecover": "Recover",
+  "hubHandle": "Username",
+  "hubHandleHint": "lowercase, e.g. alex",
+  "hubSetupCode": "Setup code (first account only)",
+  "hubSetupCodeHelp": "Printed in the server log on first start. Further accounts need an invitation.",
+  "hubInviteLink": "Invitation link (maihub:1/invite…)",
+  "hubDeviceLink": "Link code (maihub:1/link…)",
+  "hubDeviceLinkHelp": "Create it in another Mai app or on your other device under “Family server → Link device or app” and paste it here.",
+  "hubRecoveryKey": "Recovery key",
+  "hubPaste": "Paste",
+  "hubLinkInvalid": "This link doesn't fit.",
+  "hubConnecting": "Connecting …",
+  "hubConnected": "Connected",
+  "hubAs": "{handle} · {server}",
+  "@hubAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncNow": "Sync now",
+  "hubSyncing": "Syncing …",
+  "hubLastSync": "Last synced: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Not synced yet",
+  "hubError": "Sync failed. We'll try again later.",
+  "hubIdentityChanged": "Warning: a family member's security code has changed. Until this is cleared up, that account gets no new keys. Ask whether they set up a new device.",
+  "hubFamily": "Family",
+  "hubNoFamily": "No family yet. Create one to share profiles with your family.",
+  "hubCreateFamily": "Create family",
+  "hubFamilyName": "Family name",
+  "hubMembers": "Members: {names}",
+  "@hubMembers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInvite": "Invite member",
+  "hubInviteText": "Share this link with the family member (valid for 72 hours, once). Compare the security code afterwards.",
+  "hubWaitingKeys": "Waiting for a family member to grant access – it continues as soon as someone in the family opens the app.",
+  "hubAiFamily": "Allow AI for Fitness in the family",
+  "hubAiFamilyText": "Admins only. Lets all members use AI suggestions through this server.",
+  "hubLinkDevice": "Link device or app",
+  "hubLinkDeviceText": "Paste this link in the other Mai app or on your other device under “Link device”. It is valid briefly and once – don't share it.",
+  "hubRecovery": "Create recovery key",
+  "hubRecoveryText": "Write this key down and keep it safe. If you lose all your devices, it is the only way back to your data.",
+  "hubRecoveryDone": "Written down",
+  "hubCopy": "Copy",
+  "hubCopied": "Copied",
+  "hubShare": "Share",
+  "hubDisconnect": "Disconnect device",
+  "hubDisconnectTitle": "Disconnect from family server?",
+  "hubDisconnectText": "This device stops syncing. Your data stays on the device; it also stays on the server and the other devices.",
+  "hubPrivacy": "End-to-end encrypted (mai-hub-1). The server knows neither contents nor profile names."
+}

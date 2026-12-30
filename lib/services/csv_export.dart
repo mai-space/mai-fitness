@@ -19,7 +19,9 @@ abstract final class CsvExport {
       innerJoin(db.workouts, db.workouts.id.equalsExp(db.workoutSets.workoutId)),
     ])
       ..where(
-        db.workoutSets.done.equals(true) & db.workouts.finishedAt.isNotNull(),
+        db.workoutSets.done.equals(true) &
+            db.workouts.finishedAt.isNotNull() &
+            db.workouts.profileId.equalsExp(db.activeProfile),
       )
       ..orderBy([
         OrderingTerm(expression: db.workouts.startedAt),

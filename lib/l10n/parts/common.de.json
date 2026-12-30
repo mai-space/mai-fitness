@@ -61,5 +61,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "commonOk": "OK"
 }

@@ -69,7 +69,11 @@ class RoutineRepository {
   /// Aktive Pläne in Reihenfolge (= Reihum-Reihenfolge).
   Future<List<Routine>> routines() =>
       (db.select(db.routines)
-            ..where((t) => t.archived.equals(false))
+            ..where(
+              (t) =>
+                  t.archived.equals(false) &
+                  t.profileId.equalsExp(db.activeProfile),
+            )
             ..orderBy([
               (t) => OrderingTerm(expression: t.sortOrder),
               (t) => OrderingTerm(expression: t.createdAt),
@@ -78,7 +82,9 @@ class RoutineRepository {
 
   Stream<List<RoutineWithExercises>> watchAll() {
     final query = db.select(db.routines)
-      ..where((t) => t.archived.equals(false))
+      ..where(
+        (t) => t.archived.equals(false) & t.profileId.equalsExp(db.activeProfile),
+      )
       ..orderBy([
         (t) => OrderingTerm(expression: t.sortOrder),
         (t) => OrderingTerm(expression: t.createdAt),
@@ -133,6 +139,7 @@ class RoutineRepository {
                 name: name.trim(),
                 sortOrder: Value(count),
                 createdAt: DateTime.now(),
+                profileId: Value(await db.activeProfileId()),
               ),
             );
       } else {

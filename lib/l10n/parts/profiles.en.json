@@ -1,0 +1,34 @@
+{
+  "profileSelf": "Me",
+  "profileFor": "Who's training?",
+  "profileManage": "Manage profiles",
+  "profilesTitle": "Profiles",
+  "profilesIntro": "Each profile has its own plans, workouts, records and achievements. Custom exercises are shared. With a family server, all Mai apps know the same profiles.",
+  "profileAdd": "Add profile",
+  "profileEdit": "Edit profile",
+  "profileName": "Name",
+  "profileKind": "Type",
+  "profileKindAdult": "Adult",
+  "profileKindChild": "Child",
+  "profileBirthYear": "Year of birth (optional)",
+  "profileYou": "You",
+  "profileLinked": "Linked to account",
+  "profileDeleteTitle": "Delete profile?",
+  "profileDeleteText": "All plans, workouts, records and achievements of this profile will be deleted. With a family server, the profile also disappears from the other Mai apps.",
+  "profileActive": "Active: {name}",
+  "@profileActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitched": "Now for {name}",
+  "@profileSwitched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -60,9 +60,11 @@ class ProgressRepository {
   Future<Overview> overview({DateTime? now}) async {
     final t = now ?? DateTime.now();
     final goal = await weeklyGoal();
-    final workouts = await (db.select(
-      db.workouts,
-    )..where((w) => w.finishedAt.isNotNull())).get();
+    final workouts = await (db.select(db.workouts)..where(
+          (w) =>
+              w.finishedAt.isNotNull() & w.profileId.equalsExp(db.activeProfile),
+        ))
+        .get();
     final dates = [for (final w in workouts) w.startedAt];
     final week = Stats.weekStart(t);
     final perWeek = List<int>.filled(12, 0);
@@ -71,7 +73,7 @@ class ProgressRepository {
       if (weeksAgo >= 0 && weeksAgo < 12) perWeek[11 - weeksAgo]++;
     }
     final volume = await _volume();
-    final records = await db.personalRecords.count().getSingle();
+    final records = await _recordCount();
     return Overview(
       workouts: workouts.length,
       thisWeek: perWeek.last,
@@ -89,18 +91,27 @@ class ProgressRepository {
         .customSelect(
           'SELECT COALESCE(SUM(s.weight_kg * s.reps), 0) AS v '
           'FROM workout_sets s JOIN workouts w ON w.id = s.workout_id '
-          'WHERE s.done = 1 AND w.finished_at IS NOT NULL',
-          readsFrom: {db.workoutSets, db.workouts},
+          'WHERE s.done = 1 AND w.finished_at IS NOT NULL '
+          'AND w.profile_id = ${AppDatabase.activeProfileSql}',
+          readsFrom: {db.workoutSets, db.workouts, db.localSettings},
         )
         .getSingle();
     return row.read<double>('v');
   }
 
+  Future<int> _recordCount() => db.personalRecords
+      .count(where: (r) => r.profileId.equalsExp(db.activeProfile))
+      .getSingle();
+
   /// Kennzahlen für die Erfolge.
   Future<AchievementStats> achievementStats() async {
     final goal = await weeklyGoal();
     final workouts = await (db.select(db.workouts)
-          ..where((w) => w.finishedAt.isNotNull())
+          ..where(
+            (w) =>
+                w.finishedAt.isNotNull() &
+                w.profileId.equalsExp(db.activeProfile),
+          )
           ..orderBy([(w) => OrderingTerm(expression: w.startedAt)]))
         .get();
     final finished = {for (final w in workouts) w.id: w};
@@ -152,7 +163,7 @@ class ProgressRepository {
         for (final w in workouts) w.startedAt,
       ], goal),
       volumeKg: await _volume(),
-      records: await db.personalRecords.count().getSingle(),
+      records: await _recordCount(),
       maxPushUps: maxPushUps,
       maxPlankSeconds: maxPlank,
       distinctExercises: exercises.length,
@@ -179,8 +190,9 @@ class ProgressRepository {
   Future<List<Achievement>> unlockNew({DateTime? now}) async {
     final stats = await achievementStats();
     final reached = Achievements.reached(stats);
+    final profile = await db.activeProfileId();
     final have = {
-      for (final r in await db.select(db.unlockedAchievements).get()) r.id,
+      for (final r in await _unlockedQuery().get()) r.achievementId ?? r.id,
     };
     final fresh = [
       for (final a in Achievements.all)
@@ -191,7 +203,12 @@ class ProgressRepository {
       for (final a in fresh) {
         b.insert(
           db.unlockedAchievements,
-          UnlockedAchievementsCompanion.insert(id: a.id, unlockedAt: at),
+          UnlockedAchievementsCompanion.insert(
+            id: '$profile:${a.id}',
+            achievementId: Value(a.id),
+            profileId: Value(profile),
+            unlockedAt: at,
+          ),
           mode: InsertMode.insertOrIgnore,
         );
       }
@@ -199,19 +216,29 @@ class ProgressRepository {
     return fresh;
   }
 
-  Stream<Map<String, UnlockedAchievement>> watchUnlocked() => db
-      .select(db.unlockedAchievements)
-      .watch()
-      .map((rows) => {for (final r in rows) r.id: r});
+  SimpleSelectStatement<$UnlockedAchievementsTable, UnlockedAchievement>
+  _unlockedQuery() => db.select(db.unlockedAchievements)
+    ..where((r) => r.profileId.equalsExp(db.activeProfile));
 
-  Future<void> markSeen() => db
-      .update(db.unlockedAchievements)
+  /// Freigeschaltete Erfolge des aktiven Profils (Schlüssel = Erfolgs-ID).
+  Stream<Map<String, UnlockedAchievement>> watchUnlocked() => _unlockedQuery()
+      .watch()
+      .map((rows) => {for (final r in rows) r.achievementId ?? r.id: r});
+
+  Future<void> markSeen() => (db.update(db.unlockedAchievements)
+        ..where(
+          (r) => r.profileId.equalsExp(db.activeProfile) & r.seen.equals(false),
+        ))
       .write(const UnlockedAchievementsCompanion(seen: Value(true)));
 
   /// Rekorde einer Übung, neueste zuerst.
   Future<List<PersonalRecord>> recordsOf(String exerciseId) =>
       (db.select(db.personalRecords)
-            ..where((r) => r.exerciseId.equals(exerciseId))
+            ..where(
+              (r) =>
+                  r.exerciseId.equals(exerciseId) &
+                  r.profileId.equalsExp(db.activeProfile),
+            )
             ..orderBy([
               (r) => OrderingTerm(
                 expression: r.achievedAt,
@@ -223,6 +250,7 @@ class ProgressRepository {
   /// Letzte Rekorde über alle Übungen.
   Stream<List<PersonalRecord>> watchRecentRecords({int limit = 10}) =>
       (db.select(db.personalRecords)
+            ..where((r) => r.profileId.equalsExp(db.activeProfile))
             ..orderBy([
               (r) => OrderingTerm(
                 expression: r.achievedAt,

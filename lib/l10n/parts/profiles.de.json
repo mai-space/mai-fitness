@@ -1,0 +1,34 @@
+{
+  "profileSelf": "Ich",
+  "profileFor": "Für wen?",
+  "profileManage": "Profile verwalten",
+  "profilesTitle": "Profile",
+  "profilesIntro": "Jedes Profil hat eigene Pläne, Trainings, Rekorde und Erfolge. Eigene Übungen teilen sich alle. Mit Familienserver kennen alle Mai-Apps dieselben Profile.",
+  "profileAdd": "Profil hinzufügen",
+  "profileEdit": "Profil bearbeiten",
+  "profileName": "Name",
+  "profileKind": "Art",
+  "profileKindAdult": "Erwachsen",
+  "profileKindChild": "Kind",
+  "profileBirthYear": "Geburtsjahr (optional)",
+  "profileYou": "Du",
+  "profileLinked": "Mit Konto verknüpft",
+  "profileDeleteTitle": "Profil löschen?",
+  "profileDeleteText": "Alle Pläne, Trainings, Rekorde und Erfolge dieses Profils werden gelöscht. Mit Familienserver verschwindet das Profil auch in den anderen Mai-Apps.",
+  "profileActive": "Aktiv: {name}",
+  "@profileActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitched": "Jetzt für {name}",
+  "@profileSwitched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

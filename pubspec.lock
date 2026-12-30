@@ -524,6 +524,15 @@ packages:
       relative: true
     source: path
     version: "1.0.0"
+  mai_hub_client:
+    dependency: "direct main"
+    description:
+      path: "clients/dart/mai_hub_client"
+      ref: main
+      resolved-ref: "98ef7e1f1c66558f383e2ab3741c78a05f7f5680"
+      url: "https://github.com/mai-space/app-hub.git"
+    source: git
+    version: "0.1.0"
   matcher:
     dependency: transitive
     description:

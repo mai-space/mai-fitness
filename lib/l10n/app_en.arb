@@ -1,5 +1,43 @@
 {
   "@@locale": "en",
+  "aiTitle": "AI suggestions",
+  "aiSwitch": "AI via the family server",
+  "aiSwitchText": "Optional. Suggests e.g. adjustments to your plan. Off by default.",
+  "aiNeedsHub": "Connect to a family server first.",
+  "aiNoticeTitle": "AI on your server",
+  "aiNoticeText": "For a suggestion, exercises, targets and your recent results are sent in plain text to your family server (model e.g. Gemma). The server stores and logs none of it. Names are not sent.",
+  "aiNoticeOk": "Got it, turn on",
+  "aiCoach": "Adjust plan with AI",
+  "aiThinking": "The AI is thinking … this can take a few minutes on the server.",
+  "aiUnavailable": "AI is currently not available on the family server or not allowed for Fitness.",
+  "aiFailed": "No usable suggestion. Please try again later.",
+  "aiNoChanges": "The AI would change nothing – your plan fits.",
+  "aiApply": "Apply",
+  "aiApplied": "Suggestion applied – remember to save.",
+  "aiSuggestionTitle": "Suggestion",
+  "aiSetsReps": "{sets} × {min}–{max}",
+  "@aiSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aiRest": "Rest {seconds} s",
+  "@aiRest": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "aiHint": "Suggestions are not medical advice. Stop if it hurts.",
   "appTitle": "Fitness",
   "tabToday": "Today",
   "tabPlans": "Plans",
@@ -63,6 +101,7 @@
       }
     }
   },
+  "commonOk": "OK",
   "muscleChest": "Chest",
   "muscleBack": "Back",
   "muscleShoulders": "Shoulders",
@@ -125,6 +164,84 @@
   "filterFreeWeights": "Free weights",
   "filterBodyweight": "Bodyweight",
   "filterCardio": "Cardio",
+  "hubTitle": "Family server",
+  "hubIntro": "Optional: sync your workouts through your own Mai Hub server – between your devices and with your family. Everything is end-to-end encrypted on the device; the server only sees unreadable data. Without a server, everything stays on this device.",
+  "hubOff": "Not connected",
+  "hubConnect": "Connect",
+  "hubServer": "Server address",
+  "hubServerHint": "https://hub.example.org",
+  "hubCheck": "Check",
+  "hubServerOk": "Server reachable",
+  "hubServerBad": "No compatible Mai Hub at this address.",
+  "hubModeNew": "New account",
+  "hubModeInvite": "Invitation",
+  "hubModeLink": "Link device",
+  "hubModeRecover": "Recover",
+  "hubHandle": "Username",
+  "hubHandleHint": "lowercase, e.g. alex",
+  "hubSetupCode": "Setup code (first account only)",
+  "hubSetupCodeHelp": "Printed in the server log on first start. Further accounts need an invitation.",
+  "hubInviteLink": "Invitation link (maihub:1/invite…)",
+  "hubDeviceLink": "Link code (maihub:1/link…)",
+  "hubDeviceLinkHelp": "Create it in another Mai app or on your other device under “Family server → Link device or app” and paste it here.",
+  "hubRecoveryKey": "Recovery key",
+  "hubPaste": "Paste",
+  "hubLinkInvalid": "This link doesn't fit.",
+  "hubConnecting": "Connecting …",
+  "hubConnected": "Connected",
+  "hubAs": "{handle} · {server}",
+  "@hubAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncNow": "Sync now",
+  "hubSyncing": "Syncing …",
+  "hubLastSync": "Last synced: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Not synced yet",
+  "hubError": "Sync failed. We'll try again later.",
+  "hubIdentityChanged": "Warning: a family member's security code has changed. Until this is cleared up, that account gets no new keys. Ask whether they set up a new device.",
+  "hubFamily": "Family",
+  "hubNoFamily": "No family yet. Create one to share profiles with your family.",
+  "hubCreateFamily": "Create family",
+  "hubFamilyName": "Family name",
+  "hubMembers": "Members: {names}",
+  "@hubMembers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInvite": "Invite member",
+  "hubInviteText": "Share this link with the family member (valid for 72 hours, once). Compare the security code afterwards.",
+  "hubWaitingKeys": "Waiting for a family member to grant access – it continues as soon as someone in the family opens the app.",
+  "hubAiFamily": "Allow AI for Fitness in the family",
+  "hubAiFamilyText": "Admins only. Lets all members use AI suggestions through this server.",
+  "hubLinkDevice": "Link device or app",
+  "hubLinkDeviceText": "Paste this link in the other Mai app or on your other device under “Link device”. It is valid briefly and once – don't share it.",
+  "hubRecovery": "Create recovery key",
+  "hubRecoveryText": "Write this key down and keep it safe. If you lose all your devices, it is the only way back to your data.",
+  "hubRecoveryDone": "Written down",
+  "hubCopy": "Copy",
+  "hubCopied": "Copied",
+  "hubShare": "Share",
+  "hubDisconnect": "Disconnect device",
+  "hubDisconnectTitle": "Disconnect from family server?",
+  "hubDisconnectText": "This device stops syncing. Your data stays on the device; it also stays on the server and the other devices.",
+  "hubPrivacy": "End-to-end encrypted (mai-hub-1). The server knows neither contents nor profile names.",
   "onboardingWelcomeTitle": "Welcome!",
   "onboardingWelcomeText": "Your training companion for the gym and at home.",
   "onboardingPointGuide": "Instructions for common machines and bodyweight exercises",
@@ -146,6 +263,38 @@
   "onboardingRemindText": "A reminder on your training days",
   "onboardingStart": "Let’s go",
   "onboardingRestore": "I have a backup",
+  "profileSelf": "Me",
+  "profileFor": "Who's training?",
+  "profileManage": "Manage profiles",
+  "profilesTitle": "Profiles",
+  "profilesIntro": "Each profile has its own plans, workouts, records and achievements. Custom exercises are shared. With a family server, all Mai apps know the same profiles.",
+  "profileAdd": "Add profile",
+  "profileEdit": "Edit profile",
+  "profileName": "Name",
+  "profileKind": "Type",
+  "profileKindAdult": "Adult",
+  "profileKindChild": "Child",
+  "profileBirthYear": "Year of birth (optional)",
+  "profileYou": "You",
+  "profileLinked": "Linked to account",
+  "profileDeleteTitle": "Delete profile?",
+  "profileDeleteText": "All plans, workouts, records and achievements of this profile will be deleted. With a family server, the profile also disappears from the other Mai apps.",
+  "profileActive": "Active: {name}",
+  "@profileActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitched": "Now for {name}",
+  "@profileSwitched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "achievementsTitle": "Achievements",
   "achievementsCount": "{done} of {total} achievements",
   "@achievementsCount": {

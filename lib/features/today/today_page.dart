@@ -14,6 +14,7 @@ import '../../domain/schedule.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
+import '../profiles/profiles.dart';
 import '../progress/achievements_page.dart';
 import '../progress/workout_detail_page.dart';
 import '../routines/routine_edit_page.dart';
@@ -91,6 +92,7 @@ class _TodayPageState extends State<TodayPage> {
       appBar: AppBar(
         title: Text(l10n.tabToday),
         actions: [
+          const ProfileButton(),
           IconButton(
             tooltip: l10n.settingsTitle,
             icon: const Icon(Icons.settings_outlined),
@@ -353,8 +355,8 @@ class _NewAchievements extends StatelessWidget {
       stream: s.progress.watchUnlocked(),
       builder: (context, snapshot) {
         final fresh = [
-          for (final u in (snapshot.data ?? const {}).values)
-            if (!u.seen) ?Achievements.byId(u.id),
+          for (final u in (snapshot.data ?? const {}).entries)
+            if (!u.value.seen) ?Achievements.byId(u.key),
         ];
         if (fresh.isEmpty) return const SizedBox.shrink();
         return Padding(

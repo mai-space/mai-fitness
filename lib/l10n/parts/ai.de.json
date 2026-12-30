@@ -1,0 +1,40 @@
+{
+  "aiTitle": "KI-Vorschläge",
+  "aiSwitch": "KI über den Familienserver",
+  "aiSwitchText": "Optional. Schlägt z. B. Anpassungen deines Plans vor. Standard aus.",
+  "aiNeedsHub": "Erst mit einem Familienserver verbinden.",
+  "aiNoticeTitle": "KI über euren Server",
+  "aiNoticeText": "Für einen Vorschlag gehen Übungen, Ziele und deine letzten Leistungen im Klartext an euren Familienserver (Modell z. B. Gemma). Der Server speichert und protokolliert nichts davon. Namen werden nicht gesendet.",
+  "aiNoticeOk": "Verstanden, einschalten",
+  "aiCoach": "Plan mit KI anpassen",
+  "aiThinking": "Die KI denkt nach … das kann auf dem Server ein paar Minuten dauern.",
+  "aiUnavailable": "KI ist auf dem Familienserver gerade nicht verfügbar oder für Fitness nicht freigegeben.",
+  "aiFailed": "Kein brauchbarer Vorschlag. Versuch es später noch einmal.",
+  "aiNoChanges": "Die KI würde nichts ändern – dein Plan passt so.",
+  "aiApply": "Übernehmen",
+  "aiApplied": "Vorschlag übernommen – noch speichern.",
+  "aiSuggestionTitle": "Vorschlag",
+  "aiSetsReps": "{sets} × {min}–{max}",
+  "@aiSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aiRest": "Pause {seconds} s",
+  "@aiRest": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "aiHint": "Vorschläge sind keine ärztliche Beratung. Bei Schmerzen aufhören."
+}

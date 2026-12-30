@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/labels.dart';
 import '../exercises/library_page.dart';
+import 'plan_coach_sheet.dart';
 
 /// Bearbeitbarer Eintrag (Zwischenstand bis „Speichern“).
 class _Entry {
@@ -107,6 +108,28 @@ class _RoutineEditPageState extends State<RoutineEditPage> {
     });
   }
 
+  /// KI-Vorschlag holen und – nach Bestätigung – in den Editor übernehmen.
+  Future<void> _coach() async {
+    final changes = await runPlanCoach(context, [
+      for (final e in _entries) (exercise: e.exercise, entry: e.toPlan()),
+    ]);
+    if (changes == null || !mounted) return;
+    setState(() {
+      for (final e in _entries) {
+        final c = changes[e.exercise.id];
+        if (c == null) continue;
+        e
+          ..sets = c.sets
+          ..repMin = c.repMin
+          ..repMax = c.repMax
+          ..targetSeconds = c.targetSeconds
+          ..restSeconds = c.restSeconds;
+      }
+      _dirty = true;
+    });
+    showSnack(context, context.l10n.aiApplied);
+  }
+
   Future<void> _save() async {
     final l10n = context.l10n;
     if (_name.text.trim().isEmpty) {
@@ -166,6 +189,16 @@ class _RoutineEditPageState extends State<RoutineEditPage> {
             widget.routineId == null ? l10n.routineNew : l10n.routineEdit,
           ),
           actions: [
+            StreamBuilder<bool>(
+              stream: watchCoachEnabled(context.services),
+              builder: (context, on) => on.data == true && _entries.isNotEmpty
+                  ? IconButton(
+                      tooltip: l10n.aiCoach,
+                      icon: const Icon(Icons.auto_awesome_outlined),
+                      onPressed: _loading ? null : _coach,
+                    )
+                  : const SizedBox.shrink(),
+            ),
             if (widget.routineId != null)
               IconButton(
                 tooltip: l10n.commonDelete,

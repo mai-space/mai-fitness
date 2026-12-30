@@ -1,5 +1,43 @@
 {
   "@@locale": "de",
+  "aiTitle": "KI-Vorschläge",
+  "aiSwitch": "KI über den Familienserver",
+  "aiSwitchText": "Optional. Schlägt z. B. Anpassungen deines Plans vor. Standard aus.",
+  "aiNeedsHub": "Erst mit einem Familienserver verbinden.",
+  "aiNoticeTitle": "KI über euren Server",
+  "aiNoticeText": "Für einen Vorschlag gehen Übungen, Ziele und deine letzten Leistungen im Klartext an euren Familienserver (Modell z. B. Gemma). Der Server speichert und protokolliert nichts davon. Namen werden nicht gesendet.",
+  "aiNoticeOk": "Verstanden, einschalten",
+  "aiCoach": "Plan mit KI anpassen",
+  "aiThinking": "Die KI denkt nach … das kann auf dem Server ein paar Minuten dauern.",
+  "aiUnavailable": "KI ist auf dem Familienserver gerade nicht verfügbar oder für Fitness nicht freigegeben.",
+  "aiFailed": "Kein brauchbarer Vorschlag. Versuch es später noch einmal.",
+  "aiNoChanges": "Die KI würde nichts ändern – dein Plan passt so.",
+  "aiApply": "Übernehmen",
+  "aiApplied": "Vorschlag übernommen – noch speichern.",
+  "aiSuggestionTitle": "Vorschlag",
+  "aiSetsReps": "{sets} × {min}–{max}",
+  "@aiSetsReps": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aiRest": "Pause {seconds} s",
+  "@aiRest": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "aiHint": "Vorschläge sind keine ärztliche Beratung. Bei Schmerzen aufhören.",
   "appTitle": "Fitness",
   "tabToday": "Heute",
   "tabPlans": "Pläne",
@@ -63,6 +101,7 @@
       }
     }
   },
+  "commonOk": "OK",
   "muscleChest": "Brust",
   "muscleBack": "Rücken",
   "muscleShoulders": "Schultern",
@@ -125,6 +164,84 @@
   "filterFreeWeights": "Freie Gewichte",
   "filterBodyweight": "Ohne Geräte",
   "filterCardio": "Ausdauer",
+  "hubTitle": "Familienserver",
+  "hubIntro": "Optional: Gleiche deine Trainings über euren eigenen Mai-Hub-Server ab – zwischen deinen Geräten und mit deiner Familie. Alles wird auf dem Gerät Ende-zu-Ende verschlüsselt; der Server sieht nur unlesbare Daten. Ohne Server bleibt alles nur auf diesem Gerät.",
+  "hubOff": "Nicht verbunden",
+  "hubConnect": "Verbinden",
+  "hubServer": "Server-Adresse",
+  "hubServerHint": "https://hub.example.org",
+  "hubCheck": "Prüfen",
+  "hubServerOk": "Server erreichbar",
+  "hubServerBad": "Kein kompatibler Mai Hub unter dieser Adresse.",
+  "hubModeNew": "Neues Konto",
+  "hubModeInvite": "Einladung",
+  "hubModeLink": "Gerät koppeln",
+  "hubModeRecover": "Wiederherstellen",
+  "hubHandle": "Benutzername",
+  "hubHandleHint": "klein, z. B. alex",
+  "hubSetupCode": "Einrichtungscode (nur erstes Konto)",
+  "hubSetupCodeHelp": "Steht beim ersten Start im Log des Servers. Für weitere Konten braucht ihr eine Einladung.",
+  "hubInviteLink": "Einladungs-Link (maihub:1/invite…)",
+  "hubDeviceLink": "Kopplungs-Link (maihub:1/link…)",
+  "hubDeviceLinkHelp": "In einer anderen Mai-App oder auf deinem anderen Gerät unter „Familienserver → Gerät oder App koppeln“ erzeugen und hier einfügen.",
+  "hubRecoveryKey": "Wiederherstellungsschlüssel",
+  "hubPaste": "Einfügen",
+  "hubLinkInvalid": "Dieser Link passt nicht.",
+  "hubConnecting": "Verbinde …",
+  "hubConnected": "Verbunden",
+  "hubAs": "{handle} · {server}",
+  "@hubAs": {
+    "placeholders": {
+      "handle": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "hubSyncNow": "Jetzt abgleichen",
+  "hubSyncing": "Gleiche ab …",
+  "hubLastSync": "Zuletzt abgeglichen: {time}",
+  "@hubLastSync": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hubNeverSynced": "Noch nicht abgeglichen",
+  "hubError": "Abgleich fehlgeschlagen. Wir versuchen es später erneut.",
+  "hubIdentityChanged": "Achtung: Der Sicherheitscode eines Familienmitglieds hat sich geändert. Bis zur Klärung bekommt dieses Konto keine neuen Schlüssel. Fragt nach, ob ein neues Gerät eingerichtet wurde.",
+  "hubFamily": "Familie",
+  "hubNoFamily": "Noch keine Familie. Gründe eine, um Profile mit deiner Familie zu teilen.",
+  "hubCreateFamily": "Familie gründen",
+  "hubFamilyName": "Name der Familie",
+  "hubMembers": "Mitglieder: {names}",
+  "@hubMembers": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInvite": "Mitglied einladen",
+  "hubInviteText": "Teile diesen Link mit dem Familienmitglied (gilt 72 Stunden, einmal). Vergleicht danach den Sicherheitscode.",
+  "hubWaitingKeys": "Warte auf Freigabe durch ein Familienmitglied – sobald jemand aus der Familie die App öffnet, geht es weiter.",
+  "hubAiFamily": "KI für Fitness in der Familie erlauben",
+  "hubAiFamilyText": "Nur Admins. Erlaubt allen Mitgliedern KI-Vorschläge über diesen Server.",
+  "hubLinkDevice": "Gerät oder App koppeln",
+  "hubLinkDeviceText": "Diesen Link in der anderen Mai-App oder auf dem anderen Gerät unter „Gerät koppeln“ einfügen. Er gilt nur kurz und einmal – nicht weitergeben.",
+  "hubRecovery": "Wiederherstellungsschlüssel erstellen",
+  "hubRecoveryText": "Schreib diesen Schlüssel auf und bewahre ihn sicher auf. Gehen alle deine Geräte verloren, kommst du nur damit wieder an deine Daten.",
+  "hubRecoveryDone": "Aufgeschrieben",
+  "hubCopy": "Kopieren",
+  "hubCopied": "Kopiert",
+  "hubShare": "Teilen",
+  "hubDisconnect": "Gerät trennen",
+  "hubDisconnectTitle": "Vom Familienserver trennen?",
+  "hubDisconnectText": "Dieses Gerät gleicht nicht mehr ab. Deine Daten bleiben auf dem Gerät; auf dem Server und den anderen Geräten bleiben sie ebenfalls.",
+  "hubPrivacy": "Ende-zu-Ende verschlüsselt (mai-hub-1). Der Server kennt weder Inhalte noch Profilnamen.",
   "onboardingWelcomeTitle": "Willkommen!",
   "onboardingWelcomeText": "Dein Trainingsbegleiter fürs Studio und für zu Hause.",
   "onboardingPointGuide": "Anleitungen für gängige Geräte und Übungen ohne Geräte",
@@ -146,6 +263,38 @@
   "onboardingRemindText": "Erinnerung an deinen Trainingstagen",
   "onboardingStart": "Loslegen",
   "onboardingRestore": "Ich habe eine Sicherung",
+  "profileSelf": "Ich",
+  "profileFor": "Für wen?",
+  "profileManage": "Profile verwalten",
+  "profilesTitle": "Profile",
+  "profilesIntro": "Jedes Profil hat eigene Pläne, Trainings, Rekorde und Erfolge. Eigene Übungen teilen sich alle. Mit Familienserver kennen alle Mai-Apps dieselben Profile.",
+  "profileAdd": "Profil hinzufügen",
+  "profileEdit": "Profil bearbeiten",
+  "profileName": "Name",
+  "profileKind": "Art",
+  "profileKindAdult": "Erwachsen",
+  "profileKindChild": "Kind",
+  "profileBirthYear": "Geburtsjahr (optional)",
+  "profileYou": "Du",
+  "profileLinked": "Mit Konto verknüpft",
+  "profileDeleteTitle": "Profil löschen?",
+  "profileDeleteText": "Alle Pläne, Trainings, Rekorde und Erfolge dieses Profils werden gelöscht. Mit Familienserver verschwindet das Profil auch in den anderen Mai-Apps.",
+  "profileActive": "Aktiv: {name}",
+  "@profileActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "profileSwitched": "Jetzt für {name}",
+  "@profileSwitched": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "achievementsTitle": "Erfolge",
   "achievementsCount": "{done} von {total} Erfolgen",
   "@achievementsCount": {

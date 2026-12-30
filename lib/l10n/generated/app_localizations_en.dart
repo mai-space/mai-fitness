@@ -10,6 +10,68 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get aiTitle => 'AI suggestions';
+
+  @override
+  String get aiSwitch => 'AI via the family server';
+
+  @override
+  String get aiSwitchText =>
+      'Optional. Suggests e.g. adjustments to your plan. Off by default.';
+
+  @override
+  String get aiNeedsHub => 'Connect to a family server first.';
+
+  @override
+  String get aiNoticeTitle => 'AI on your server';
+
+  @override
+  String get aiNoticeText =>
+      'For a suggestion, exercises, targets and your recent results are sent in plain text to your family server (model e.g. Gemma). The server stores and logs none of it. Names are not sent.';
+
+  @override
+  String get aiNoticeOk => 'Got it, turn on';
+
+  @override
+  String get aiCoach => 'Adjust plan with AI';
+
+  @override
+  String get aiThinking =>
+      'The AI is thinking … this can take a few minutes on the server.';
+
+  @override
+  String get aiUnavailable =>
+      'AI is currently not available on the family server or not allowed for Fitness.';
+
+  @override
+  String get aiFailed => 'No usable suggestion. Please try again later.';
+
+  @override
+  String get aiNoChanges => 'The AI would change nothing – your plan fits.';
+
+  @override
+  String get aiApply => 'Apply';
+
+  @override
+  String get aiApplied => 'Suggestion applied – remember to save.';
+
+  @override
+  String get aiSuggestionTitle => 'Suggestion';
+
+  @override
+  String aiSetsReps(int sets, int min, int max) {
+    return '$sets × $min–$max';
+  }
+
+  @override
+  String aiRest(int seconds) {
+    return 'Rest $seconds s';
+  }
+
+  @override
+  String get aiHint => 'Suggestions are not medical advice. Stop if it hurts.';
+
+  @override
   String get appTitle => 'Fitness';
 
   @override
@@ -99,6 +161,9 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get commonOk => 'OK';
 
   @override
   String get muscleChest => 'Chest';
@@ -271,6 +336,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterCardio => 'Cardio';
 
   @override
+  String get hubTitle => 'Family server';
+
+  @override
+  String get hubIntro =>
+      'Optional: sync your workouts through your own Mai Hub server – between your devices and with your family. Everything is end-to-end encrypted on the device; the server only sees unreadable data. Without a server, everything stays on this device.';
+
+  @override
+  String get hubOff => 'Not connected';
+
+  @override
+  String get hubConnect => 'Connect';
+
+  @override
+  String get hubServer => 'Server address';
+
+  @override
+  String get hubServerHint => 'https://hub.example.org';
+
+  @override
+  String get hubCheck => 'Check';
+
+  @override
+  String get hubServerOk => 'Server reachable';
+
+  @override
+  String get hubServerBad => 'No compatible Mai Hub at this address.';
+
+  @override
+  String get hubModeNew => 'New account';
+
+  @override
+  String get hubModeInvite => 'Invitation';
+
+  @override
+  String get hubModeLink => 'Link device';
+
+  @override
+  String get hubModeRecover => 'Recover';
+
+  @override
+  String get hubHandle => 'Username';
+
+  @override
+  String get hubHandleHint => 'lowercase, e.g. alex';
+
+  @override
+  String get hubSetupCode => 'Setup code (first account only)';
+
+  @override
+  String get hubSetupCodeHelp =>
+      'Printed in the server log on first start. Further accounts need an invitation.';
+
+  @override
+  String get hubInviteLink => 'Invitation link (maihub:1/invite…)';
+
+  @override
+  String get hubDeviceLink => 'Link code (maihub:1/link…)';
+
+  @override
+  String get hubDeviceLinkHelp =>
+      'Create it in another Mai app or on your other device under “Family server → Link device or app” and paste it here.';
+
+  @override
+  String get hubRecoveryKey => 'Recovery key';
+
+  @override
+  String get hubPaste => 'Paste';
+
+  @override
+  String get hubLinkInvalid => 'This link doesn\'t fit.';
+
+  @override
+  String get hubConnecting => 'Connecting …';
+
+  @override
+  String get hubConnected => 'Connected';
+
+  @override
+  String hubAs(String handle, String server) {
+    return '$handle · $server';
+  }
+
+  @override
+  String get hubSyncNow => 'Sync now';
+
+  @override
+  String get hubSyncing => 'Syncing …';
+
+  @override
+  String hubLastSync(String time) {
+    return 'Last synced: $time';
+  }
+
+  @override
+  String get hubNeverSynced => 'Not synced yet';
+
+  @override
+  String get hubError => 'Sync failed. We\'ll try again later.';
+
+  @override
+  String get hubIdentityChanged =>
+      'Warning: a family member\'s security code has changed. Until this is cleared up, that account gets no new keys. Ask whether they set up a new device.';
+
+  @override
+  String get hubFamily => 'Family';
+
+  @override
+  String get hubNoFamily =>
+      'No family yet. Create one to share profiles with your family.';
+
+  @override
+  String get hubCreateFamily => 'Create family';
+
+  @override
+  String get hubFamilyName => 'Family name';
+
+  @override
+  String hubMembers(String names) {
+    return 'Members: $names';
+  }
+
+  @override
+  String get hubInvite => 'Invite member';
+
+  @override
+  String get hubInviteText =>
+      'Share this link with the family member (valid for 72 hours, once). Compare the security code afterwards.';
+
+  @override
+  String get hubWaitingKeys =>
+      'Waiting for a family member to grant access – it continues as soon as someone in the family opens the app.';
+
+  @override
+  String get hubAiFamily => 'Allow AI for Fitness in the family';
+
+  @override
+  String get hubAiFamilyText =>
+      'Admins only. Lets all members use AI suggestions through this server.';
+
+  @override
+  String get hubLinkDevice => 'Link device or app';
+
+  @override
+  String get hubLinkDeviceText =>
+      'Paste this link in the other Mai app or on your other device under “Link device”. It is valid briefly and once – don\'t share it.';
+
+  @override
+  String get hubRecovery => 'Create recovery key';
+
+  @override
+  String get hubRecoveryText =>
+      'Write this key down and keep it safe. If you lose all your devices, it is the only way back to your data.';
+
+  @override
+  String get hubRecoveryDone => 'Written down';
+
+  @override
+  String get hubCopy => 'Copy';
+
+  @override
+  String get hubCopied => 'Copied';
+
+  @override
+  String get hubShare => 'Share';
+
+  @override
+  String get hubDisconnect => 'Disconnect device';
+
+  @override
+  String get hubDisconnectTitle => 'Disconnect from family server?';
+
+  @override
+  String get hubDisconnectText =>
+      'This device stops syncing. Your data stays on the device; it also stays on the server and the other devices.';
+
+  @override
+  String get hubPrivacy =>
+      'End-to-end encrypted (mai-hub-1). The server knows neither contents nor profile names.';
+
+  @override
   String get onboardingWelcomeTitle => 'Welcome!';
 
   @override
@@ -339,6 +584,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingRestore => 'I have a backup';
+
+  @override
+  String get profileSelf => 'Me';
+
+  @override
+  String get profileFor => 'Who\'s training?';
+
+  @override
+  String get profileManage => 'Manage profiles';
+
+  @override
+  String get profilesTitle => 'Profiles';
+
+  @override
+  String get profilesIntro =>
+      'Each profile has its own plans, workouts, records and achievements. Custom exercises are shared. With a family server, all Mai apps know the same profiles.';
+
+  @override
+  String get profileAdd => 'Add profile';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profileName => 'Name';
+
+  @override
+  String get profileKind => 'Type';
+
+  @override
+  String get profileKindAdult => 'Adult';
+
+  @override
+  String get profileKindChild => 'Child';
+
+  @override
+  String get profileBirthYear => 'Year of birth (optional)';
+
+  @override
+  String get profileYou => 'You';
+
+  @override
+  String get profileLinked => 'Linked to account';
+
+  @override
+  String get profileDeleteTitle => 'Delete profile?';
+
+  @override
+  String get profileDeleteText =>
+      'All plans, workouts, records and achievements of this profile will be deleted. With a family server, the profile also disappears from the other Mai apps.';
+
+  @override
+  String profileActive(String name) {
+    return 'Active: $name';
+  }
+
+  @override
+  String profileSwitched(String name) {
+    return 'Now for $name';
+  }
 
   @override
   String get achievementsTitle => 'Achievements';

@@ -5,11 +5,13 @@ import 'package:flutter/widgets.dart';
 
 import '../data/app_database.dart';
 import '../data/repositories/exercise_repository.dart';
+import '../data/repositories/profile_repository.dart';
 import '../data/repositories/progress_repository.dart';
 import '../data/repositories/routine_repository.dart';
 import '../data/repositories/workout_repository.dart';
 import '../data/settings.dart';
 import '../home_widgets/home_widgets.dart';
+import '../hub/hub_service.dart';
 import '../l10n/l10n.dart';
 import '../services/reminders.dart';
 
@@ -22,7 +24,9 @@ class AppServices {
       workouts = WorkoutRepository(db),
       progress = ProgressRepository(db),
       reminders = Reminders(db),
-      widgets = HomeWidgets(db);
+      widgets = HomeWidgets(db),
+      profiles = ProfileRepository(db),
+      hub = HubService(db);
 
   final AppDatabase db;
   final Settings settings;
@@ -32,6 +36,10 @@ class AppServices {
   final ProgressRepository progress;
   final Reminders reminders;
   final HomeWidgets widgets;
+  final ProfileRepository profiles;
+
+  /// Familienserver (optional; ohne Konto kein Netzverkehr).
+  final HubService hub;
 
   Timer? _rescheduleTimer;
   StreamSubscription<void>? _sub;
@@ -61,6 +69,7 @@ class AppServices {
     _rescheduleTimer?.cancel();
     await _sub?.cancel();
     await widgets.dispose();
+    hub.dispose();
     await db.close();
   }
 }

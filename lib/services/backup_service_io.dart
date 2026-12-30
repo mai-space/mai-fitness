@@ -55,6 +55,8 @@ class BackupService {
       await _db.customStatement('ATTACH DATABASE ? AS snap', [snapshot]);
       try {
         await _db.customStatement("PRAGMA snap.rekey = ''");
+        // Hub-Anmeldestand (geheime Geräteschlüssel) nie in Sicherungen.
+        await _db.customStatement('DELETE FROM snap.hub_kv');
       } finally {
         await _db.customStatement('DETACH DATABASE snap');
       }
@@ -130,7 +132,13 @@ class BackupService {
   }
 
   Future<void> _replaceData(String restorePath) async {
-    final tables = _db.allTables.toList();
+    // Hub-Stand bleibt beim Gerät: Anmeldung (hub_kv) und Sync-Stand
+    // (hub_meta) werden nicht ersetzt. Die Trigger markieren beim Ersetzen
+    // alle Zeilen als geändert bzw. gelöscht – so erfahren die anderen
+    // Geräte vom wiederhergestellten Stand.
+    final tables = _db.allTables
+        .where((t) => !_deviceTables.contains(t.actualTableName))
+        .toList();
     // KEY '': Sicherungs-DB ist unverschlüsselt (sonst gälte der Geräteschlüssel).
     await _db.customStatement("ATTACH DATABASE ? AS bk KEY ''", [
       restorePath,
@@ -152,8 +160,11 @@ class BackupService {
     } finally {
       await _db.customStatement('DETACH DATABASE bk');
     }
-    _db.markTablesUpdated(tables);
+    await _db.ensureProfile();
+    _db.markTablesUpdated(_db.allTables);
   }
+
+  static const _deviceTables = {'hub_kv', 'hub_meta'};
 
   Future<Directory> _workDir() async {
     final dir = Directory(

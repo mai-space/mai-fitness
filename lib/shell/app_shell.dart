@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app/services.dart';
+import '../data/app_database.dart' show ProfileKeys;
 import '../features/exercises/library_page.dart';
 import '../features/progress/progress_page.dart';
 import '../features/routines/routines_page.dart';
@@ -33,6 +34,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       s.widgets.start().catchError((_) {});
       s.watchForReminders();
       s.scheduleReminders();
+      s.hub.start().catchError((_) {});
     });
   }
 
@@ -48,6 +50,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused) {
       // „Heute/Morgen“ und Wochenstand aktuell halten.
       context.services.widgets.publish().catchError((_) {});
+    } else if (state == AppLifecycleState.resumed) {
+      context.services.hub.syncNow();
     }
   }
 
@@ -64,14 +68,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      body: IndexedStack(
-        index: _index,
-        children: [
-          TodayPage(onOpenTab: _open),
-          const RoutinesPage(),
-          const ProgressPage(),
-          const LibraryPage(),
-        ],
+      // Profilwechsel baut alle Bereiche neu auf (eigene Daten je Profil).
+      body: StreamBuilder<String?>(
+        stream: context.services.settings.watch(ProfileKeys.active),
+        builder: (context, profile) => IndexedStack(
+          key: ValueKey(profile.data),
+          index: _index,
+          children: [
+            TodayPage(onOpenTab: _open),
+            const RoutinesPage(),
+            const ProgressPage(),
+            const LibraryPage(),
+          ],
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,

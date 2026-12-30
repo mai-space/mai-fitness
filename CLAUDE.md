@@ -10,8 +10,16 @@ Konzept: `project-docs/KONZEPT.md`.
 
 - Keine echten Trainings- oder Körperdaten ins Repo (Sicherungen, Exporte,
   Screenshots). `.gitignore` blockt `*.maifit`, `*.csv` — nicht aufweichen.
-- Keine INTERNET-Berechtigung im Manifest, kein Android-Backup
-  (`allowBackup=false`, `data_extraction_rules.xml`), keine Analytics.
+- INTERNET nur für den optionalen, selbst gehosteten Familienserver
+  (Mai Hub, `lib/hub/`): Verbindungen ausschließlich zur vom Nutzer
+  eingetragenen Adresse, nur HTTPS (`network_security_config.xml`; Klartext
+  nur im Debug-Build für localhost/Emulator). Ohne Konto kein Netzverkehr.
+  Kein Android-Backup (`allowBackup=false`, `data_extraction_rules.xml`),
+  keine Analytics.
+- KI nur über das Gateway des Familienservers, Standard aus
+  (`SettingKeys.aiEnabled`), vor dem ersten Einschalten erklären. Gesendet
+  wird nur das Nötigste (`domain/plan_coach.dart`: Übungen, Ziele, letzte
+  Leistungen – keine Namen); die KI schlägt vor, der Nutzer übernimmt.
 
 ## Rückwärtskompatibilität (ab dem ersten verteilten Build Pflicht)
 
@@ -36,6 +44,24 @@ Konzept: `project-docs/KONZEPT.md`.
 - **Widget-Stand (`lib/home_widgets/widget_snapshot.dart`)** — JSON nur
   erweitern (`v` bleibt 1); die native Seite ignoriert Unbekanntes.
 - **Einstellungen** — gespeicherte Werte tolerant lesen.
+- **Profile (ab v2)** — Tabelle `profiles` spiegelt die Sammlung `profile`
+  des Hub-Bereichs `hub` (app-hub `docs/PROTOCOL.md` § 9). `routines`,
+  `workouts`, `personal_records`, `unlocked_achievements` tragen
+  `profile_id`; Abfragen filtern über `db.activeProfile` (Unterabfrage auf
+  `local_settings.active_profile`, damit Streams beim Wechsel neu laden).
+  Neue profilbezogene Tabellen in `AppDatabase.profileTables` aufnehmen und
+  in Abfragen filtern. Unbekannte Profilfelder liegen in `extra` und gehen
+  unverändert zurück.
+- **Hub-Sync (`lib/hub/`, Paket `mai_hub_client` aus `mai-space/app-hub`)**
+  — Sammlung = Tabellenname (nie umbenennen; Profile heißen `profile`),
+  Schlüssel = `id`, `d` = Zeile mit SQL-Spaltennamen. Den Sync-Stand
+  (`hlc`/`rev`/`dirty`/`node`/Grabstein) pflegen SQL-Trigger in `hub_meta`
+  für alle Tabellen in `AppDatabase.syncTables` – neue geteilte Tabellen
+  dort aufnehmen (Trigger kommen per Migration). `hub_kv` enthält den
+  geheimen Anmeldestand: nie sichern, nie wiederherstellen (siehe
+  `backup_service_io.dart`). Fitness-Daten liegen im persönlichen
+  `fitness`-Space, Profile im Familien-`hub`-Space (ohne Familie im
+  persönlichen).
 - **Mai Launcher (`SummaryProvider`, Authority `space.mai.mai_fitness.summary`, Spalte
   `json`)** — liefert den Widget-Stand nur an `space.mai.*`-Apps mit gleicher
   Signatur. Authority, Spalte und Stand-Format nie ändern (nur erweitern);

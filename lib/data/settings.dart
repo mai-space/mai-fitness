@@ -19,6 +19,9 @@ abstract final class SettingKeys {
 
   /// Vibration am Ende der Pause.
   static const restVibrate = 'rest_vibrate';
+
+  /// KI über den Familienserver nutzen (Standard aus).
+  static const aiEnabled = 'ai_enabled';
 }
 
 /// Lesen/Schreiben der Einstellungen.

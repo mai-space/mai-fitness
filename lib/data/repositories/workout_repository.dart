@@ -106,7 +106,11 @@ class WorkoutRepository {
 
   Stream<Workout?> watchActive() =>
       (db.select(db.workouts)
-            ..where((t) => t.finishedAt.isNull())
+            ..where(
+              (t) =>
+                  t.finishedAt.isNull() &
+                  t.profileId.equalsExp(db.activeProfile),
+            )
             ..orderBy([
               (t) => OrderingTerm(
                 expression: t.startedAt,
@@ -118,7 +122,11 @@ class WorkoutRepository {
 
   Future<Workout?> active() =>
       (db.select(db.workouts)
-            ..where((t) => t.finishedAt.isNull())
+            ..where(
+              (t) =>
+                  t.finishedAt.isNull() &
+                  t.profileId.equalsExp(db.activeProfile),
+            )
             ..orderBy([
               (t) => OrderingTerm(
                 expression: t.startedAt,
@@ -138,6 +146,7 @@ class WorkoutRepository {
     final running = await active();
     if (running != null) return running.id;
     final id = _uuid.v4();
+    final profile = await db.activeProfileId();
     final entries = routineId == null
         ? const <RoutineExercise>[]
         : await RoutineRepository(db).exercisesOf(routineId);
@@ -150,6 +159,7 @@ class WorkoutRepository {
               routineId: Value(routineId),
               name: name,
               startedAt: now ?? DateTime.now(),
+              profileId: Value(profile),
             ),
           );
       for (var i = 0; i < entries.length; i++) {
@@ -461,6 +471,7 @@ class WorkoutRepository {
                   value: value,
                   previous: Value(previous),
                   achievedAt: at,
+                  profileId: Value(await db.activeProfileId()),
                 ),
               );
         }
@@ -506,7 +517,8 @@ class WorkoutRepository {
       ..where(
         db.workoutSets.exerciseId.equals(exerciseId) &
             db.workoutSets.done.equals(true) &
-            db.workouts.finishedAt.isNotNull(),
+            db.workouts.finishedAt.isNotNull() &
+            db.workouts.profileId.equalsExp(db.activeProfile),
       )
       ..orderBy([
         OrderingTerm(
@@ -563,7 +575,9 @@ class WorkoutRepository {
   /// Abgeschlossene Trainings, neueste zuerst.
   Stream<List<WorkoutSummary>> watchHistory({int? limit}) {
     final query = db.select(db.workouts)
-      ..where((t) => t.finishedAt.isNotNull())
+      ..where(
+        (t) => t.finishedAt.isNotNull() & t.profileId.equalsExp(db.activeProfile),
+      )
       ..orderBy([
         (t) => OrderingTerm(expression: t.startedAt, mode: OrderingMode.desc),
       ]);
@@ -602,20 +616,37 @@ class WorkoutRepository {
 
   /// Startzeitpunkte aller abgeschlossenen Trainings.
   Future<List<DateTime>> finishedDates() async {
-    final rows = await (db.select(
-      db.workouts,
-    )..where((t) => t.finishedAt.isNotNull())).get();
+    final rows = await (db.select(db.workouts)..where(
+          (t) =>
+              t.finishedAt.isNotNull() & t.profileId.equalsExp(db.activeProfile),
+        ))
+        .get();
     return [for (final w in rows) w.startedAt];
   }
 
   Stream<void> get changes =>
-      db.tableUpdates(TableUpdateQuery.onAllTables([db.workouts, db.workoutSets]));
+      db.tableUpdates(
+        TableUpdateQuery.onAllTables([
+          db.workouts,
+          db.workoutSets,
+          db.localSettings,
+        ]),
+      );
 
   /// Übungen, die schon einmal trainiert wurden (für die Fortschrittsseite).
   Future<List<String>> trainedExerciseIds() async {
-    final rows = await (db.selectOnly(db.workoutSets, distinct: true)
+    final rows = await (db.selectOnly(db.workoutSets, distinct: true).join([
+          innerJoin(
+            db.workouts,
+            db.workouts.id.equalsExp(db.workoutSets.workoutId),
+            useColumns: false,
+          ),
+        ])
           ..addColumns([db.workoutSets.exerciseId])
-          ..where(db.workoutSets.done.equals(true)))
+          ..where(
+            db.workoutSets.done.equals(true) &
+                db.workouts.profileId.equalsExp(db.activeProfile),
+          ))
         .get();
     return [for (final r in rows) r.read(db.workoutSets.exerciseId)!];
   }

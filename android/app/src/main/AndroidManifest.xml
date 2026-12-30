@@ -1,10 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Bewusst keine INTERNET-Berechtigung: Trainingsdaten verlassen das
-         Gerät nur über eine vom Nutzer erstellte, verschlüsselte Sicherung
-         (und an die eigene Uhr, falls dort die Uhr-App installiert ist).
-         Auch aus Bibliotheken (Play-Dienste) nicht übernehmen. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+    <!-- INTERNET nur für den optionalen, selbst gehosteten Familienserver
+         (Mai Hub): Verbindungen gehen ausschließlich an die vom Nutzer
+         eingetragene Adresse, nur HTTPS, Inhalte Ende-zu-Ende verschlüsselt.
+         Ohne eingetragenen Server gibt es keinerlei Netzverkehr. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Lokale Trainingserinnerungen. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
@@ -16,7 +16,9 @@
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:dataExtractionRules="@xml/data_extraction_rules">
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config">
         <receiver
             android:exported="false"
             android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
