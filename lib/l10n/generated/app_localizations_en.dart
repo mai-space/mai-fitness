@@ -1253,5 +1253,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrivacyText =>
-      'Everything stays on your device: no account, no cloud, no ads, no analytics. The database is encrypted and the app has no internet access. Data only leaves the device when you share a backup or table yourself.';
+      'Everything stays on your device: no account needed, no ads, no analytics. The database is encrypted. The app only connects to the internet if you add a family server – then only to that address, end-to-end encrypted. Otherwise data only leaves the device when you share a backup or table yourself.';
 }

@@ -1,4 +1,4 @@
-Fitness is your training companion for the gym and at home. It tells you what's on today, how each exercise works and which weight or how many reps to aim for – and adjusts that by itself after every workout. No account, no ads, everything stays encrypted on your device.
+Fitness is your training companion for the gym and at home. It tells you what's on today, how each exercise works and which weight or how many reps to aim for – and adjusts that by itself after every workout. No account, no ads, everything stays encrypted on your device – and if you like, you sync via your own family server.
 
 HOW IT WORKS
 • Set up in three steps: gym, home or both, plus your training days.
@@ -23,9 +23,16 @@ KEEP GOING
 • "Next workout" home screen widget, freely resizable
 • Wear OS: tile and complication with your next workout
 
+FOR THE WHOLE FAMILY (OPTIONAL)
+• Profiles: everyone gets their own plans, workouts, personal bests and achievements – kids too
+• Sync between your devices via a self-hosted Mai Hub server, end-to-end encrypted
+• Profiles are shared by all Mai apps of your family
+• "Adjust plan" AI suggestion via your server: off by default, only on tap, no names sent. You decide what to apply.
+
 YOUR DATA STAYS YOURS
-• No account, no ads, no analytics
-• The app has no internet access
+• No account needed, no ads, no analytics
+• Without a server set up, the app makes no internet connections
+• With a server: only to your address, HTTPS only; the server only sees encrypted data
 • Encrypted database, key stored in the Android Keystore
 • Password-protected backup file to move to a new phone
 • Export your workout history as a CSV spreadsheet

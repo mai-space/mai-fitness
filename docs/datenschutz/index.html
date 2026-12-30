@@ -29,44 +29,54 @@ section+section{margin-top:4rem;border-top:3px double var(--line);padding-top:1r
 <nav><a href="../">← Start</a><a href="#de" hreflang="de">Deutsch</a><a href="#en" hreflang="en">English</a></nav>
 <section id="de" lang="de">
 <h1>Datenschutzerklärung für die App „Fitness“</h1>
-<p>Stand: 12. Oktober 2026 · Android-Paket <code>space.mai.mai_fitness</code></p>
+<p>Stand: 30. Dezember 2026 · Android-Paket <code>space.mai.mai_fitness</code></p>
 <h2>Kurzfassung</h2>
-<p>„Fitness“ ist ein lokaler Trainingsbegleiter mit Übungsbibliothek, Trainingsplänen, Trainingsprotokoll, Fortschritt und Erfolgen. Du brauchst kein Konto. Die App hat keine Internet-Berechtigung: Deine Einträge bleiben auf deinem Gerät, wir als Anbieter erhalten keine deiner Daten, und es gibt weder Werbung noch Analyse- oder Tracking-Dienste.</p>
+<p>„Fitness“ ist ein Trainingsbegleiter mit Übungsbibliothek, Trainingsplänen, Trainingsprotokoll, Fortschritt, Erfolgen und Profilen für mehrere Personen. Du brauchst kein Konto: Ohne weitere Einrichtung bleiben alle Einträge verschlüsselt auf deinem Gerät, und die App baut keine Netzverbindung auf.</p>
+<p>Optional kannst du die App mit einem <strong>selbst betriebenen Familienserver</strong> („Mai Hub“) verbinden, um zwischen deinen Geräten abzugleichen und Profile mit deiner Familie zu teilen. Diese Daten werden auf dem Gerät Ende-zu-Ende verschlüsselt. Ebenfalls optional und standardmäßig aus sind <strong>KI-Vorschläge</strong> über diesen Server. Wir als Anbieter betreiben keinen Server, erhalten keine deiner Daten, und es gibt weder Werbung noch Analyse- oder Tracking-Dienste.</p>
 <h2>1. Verantwortlicher</h2>
 <p>Joël Maximilian Mai (Entwicklerkonto „maispace“ bei Google Play)<br>
 Quettinghofstr. 125, 50769 Köln, Deutschland<br>
 E-Mail: joel@maispace.de</p>
-<h2>2. Grundsatz: Deine Daten bleiben auf deinem Gerät</h2>
-<p>Alles, was du in die App eingibst, wird ausschließlich lokal auf deinem Gerät gespeichert und verarbeitet. Es gibt kein Benutzerkonto und keinen Server, an den die App deine Inhalte schickt. Wir haben keinen Zugriff auf deine Daten und können sie weder einsehen noch wiederherstellen.</p>
-<p>Die veröffentlichte App enthält keine Internet-Berechtigung. Sie kann daher von sich aus keine Daten ins Internet senden.</p>
+<p>Für einen Familienserver ist verantwortlich, wer ihn betreibt (in der Regel du selbst oder ein Familienmitglied), nicht wir. Siehe Abschnitt 6.</p>
+<h2>2. Grundsatz: Deine Daten bleiben bei dir</h2>
+<p>Alles, was du in die App eingibst, wird lokal auf deinem Gerät gespeichert und verarbeitet. Wir haben keinen Server, an den die App deine Inhalte schickt, keinen Zugriff auf deine Daten und können sie weder einsehen noch wiederherstellen.</p>
+<p>Die App hat die Internet-Berechtigung ausschließlich für den optionalen Familienserver. Verbindungen gehen nur an die Adresse, die du selbst einträgst, und nur verschlüsselt über HTTPS (unverschlüsselte Verbindungen sind in der veröffentlichten App gesperrt). Solange du keinen Server einträgst, gibt es keinerlei Netzverkehr.</p>
 <h2>3. Welche Daten die App auf deinem Gerät verarbeitet</h2>
-<ul><li>Trainingspläne, eigene Übungen und Notizen.</li>
+<ul><li>Profile: Name, Art (erwachsen oder Kind) und, wenn du es angibst, Geburtsjahr. Jedes Profil hat eigene Pläne, Trainings, Bestwerte und Erfolge.</li>
+<li>Trainingspläne, eigene Übungen und Notizen.</li>
 <li>Trainingsprotokoll: Datum, Übungen, Sätze, Wiederholungen, Gewichte, Zeiten; daraus berechnete Bestwerte, Prognosen und Erfolge.</li>
-<li>Einstellungen (z. B. Wochenziel, Erinnerungszeit).</li></ul>
-<p>Trainingsdaten können Rückschlüsse auf deine Gesundheit zulassen. Sie werden nur auf deinem Gerät verarbeitet und nicht an uns oder Dritte übermittelt.</p>
+<li>Einstellungen (z. B. Wochenziel, Erinnerungszeit, KI an/aus).</li>
+<li>Nur mit Familienserver: Serveradresse, Benutzername und die geheimen Schlüssel deines Kontos. Sie liegen nur in der verschlüsselten Datenbank und nie in Sicherungen.</li></ul>
+<p>Trainingsdaten können Rückschlüsse auf deine Gesundheit zulassen. Sie werden nicht an uns oder Dritte übermittelt.</p>
 <h2>4. Berechtigungen</h2>
-<p>Android fragt dich bei den meisten Berechtigungen um Erlaubnis; du kannst sie jederzeit in den Systemeinstellungen entziehen. Die App nutzt:</p>
-<ul><li><strong>Benachrichtigungen, Start nach Neustart, Vibration</strong>: für die lokale Trainingserinnerung. Sie wird auf dem Gerät geplant, nicht über einen Server.</li></ul>
+<p>Android fragt dich bei einigen Berechtigungen um Erlaubnis; du kannst sie jederzeit in den Systemeinstellungen entziehen. Die App nutzt:</p>
+<ul><li><strong>Internet</strong>: nur für den optionalen Familienserver (siehe Abschnitt 5).</li>
+<li><strong>Benachrichtigungen, Start nach Neustart</strong>: für die lokale Trainingserinnerung. Sie wird auf dem Gerät geplant, nicht über einen Server.</li>
+<li><strong>Vibration</strong>: kurzes Vibrieren am Ende der Satzpause.</li></ul>
 <p>Die App hat keine Kamera-, Mikrofon-, Standort-, Kontakte- oder Körpersensor-Berechtigung und nutzt Health Connect nicht.</p>
 <h2>5. Wann Daten das Gerät verlassen können</h2>
-<p>Daten verlassen dein Gerät nur in den folgenden Fällen, und zwar fast immer durch eine bewusste Aktion von dir:</p>
-<ul><li><strong>Verschlüsselte Sicherung (<code>.maifit</code>)</strong>: Du erstellst sie selbst, sie ist mit deinem Passwort verschlüsselt (AES-256-GCM, PBKDF2).</li>
+<p>Daten verlassen dein Gerät nur in den folgenden Fällen, jeweils nur, wenn du die Funktion einrichtest oder auslöst:</p>
+<ul><li><strong>Familienserver (optional)</strong>: Wenn du einen Mai-Hub-Server einträgst und ein Konto anlegst, gleicht die App Trainingsdaten mit deinen anderen Geräten ab und Profile mit deiner Familie. Alle Inhalte (auch Profilnamen) werden vorher auf dem Gerät Ende-zu-Ende verschlüsselt; der Server kann sie nicht lesen. Trainings, Pläne und Bestwerte liegen in deinem persönlichen Bereich, den nur deine eigenen Geräte entschlüsseln können. Profile liegen im Familienbereich, den alle Familienmitglieder lesen können, und sind dort für alle Mai-Apps der Familie gleich. Der Server sieht nur technische Metadaten: deinen Benutzernamen, öffentliche Schlüssel, Familienzugehörigkeit, Größe und Zeitpunkt der verschlüsselten Datensätze sowie – wie jeder Server – deine IP-Adresse.</li>
+<li><strong>KI-Vorschläge (optional, standardmäßig aus)</strong>: Nur wenn du die KI einschaltest (vorher erklärt die App, was gesendet wird), der Familien-Admin sie für Fitness freigibt und du auf „Plan mit KI anpassen“ tippst, gehen die Übungen des Plans, deren Ziele, deine letzten Leistungen, dein Wochenziel sowie Art des Profils und gegebenenfalls Alter <strong>im Klartext</strong> an euren Familienserver. Der Server reicht sie an ein Sprachmodell weiter, das dort läuft, speichert und protokolliert die Inhalte nicht und schickt nur den Vorschlag zurück. Namen und Notizen werden nicht gesendet. Den Vorschlag übernimmst du selbst oder verwirfst ihn.</li>
+<li><strong>Verschlüsselte Sicherung (<code>.maifit</code>)</strong>: Du erstellst sie selbst, sie ist mit deinem Passwort verschlüsselt (AES-256-GCM, PBKDF2). Die Anmeldung am Familienserver ist nie enthalten.</li>
 <li><strong>CSV-Export</strong>: Den Trainingsverlauf als CSV erzeugt die App nur auf deinen Wunsch und übergibt ihn an die App, die du auswählst. Diese Datei ist nicht verschlüsselt.</li>
 <li><strong>Startbildschirm-Widget</strong>: Das Widget „Nächstes Training“ zeigt Plan, Tag und Übungen. Dieser Auszug liegt im App-Speicher, damit Android ihn anzeigen kann.</li>
+<li><strong>Mai Launcher</strong>: Denselben knappen Widget-Stand gibt die App auf dem Gerät nur an andere Mai-Apps mit derselben Signatur heraus (z. B. für die Übersicht im Mai Launcher). Er verlässt dabei das Gerät nicht.</li>
 <li><strong>Uhr (Wear OS)</strong>: Nur wenn auf einer gekoppelten Uhr die Fitness-Uhr-App installiert ist, geht ein knapper Stand (Planname, Tag, Woche, Serie; keine Übungen, Gewichte oder Verlauf) über die Datenschicht der Google Play-Dienste an die Uhr. Die Uhr-App hat keine Internet-Berechtigung.</li></ul>
-<h2>6. Dienste Dritter</h2>
-<ul><li><strong>Google Play-Dienste (Wearable)</strong>: Übertragung des Uhr-Stands, siehe oben.</li>
+<h2>6. Familienserver und Dienste Dritter</h2>
+<ul><li><strong>Familienserver (Mai Hub)</strong>: Die Server-Software ist quelloffen (<a href="https://github.com/mai-space/app-hub">github.com/mai-space/app-hub</a>) und wird von dir, einem Familienmitglied oder einer Person deines Vertrauens selbst betrieben. Wir betreiben keinen solchen Server und haben keinen Zugriff darauf. Verantwortlich für den Server (Speicherdauer, Protokolle, Sprachmodell) ist, wer ihn betreibt.</li>
+<li><strong>Google Play-Dienste (Wearable)</strong>: Übertragung des Uhr-Stands, siehe oben.</li>
 <li><strong>Google Play Store</strong>: Wenn du die App über Google Play lädst oder aktualisierst, verarbeitet Google dabei Daten (z. B. dein Google-Konto, Geräteinformationen) in eigener Verantwortung. Es gilt die Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. Absturzberichte, die du über Android an Google sendest, sehen wir nur in anonymisierter, zusammengefasster Form in der Play Console.</li></ul>
-<h2>7. Speicherung, Sicherheit und Löschung</h2>
-<p>Die Datenbank ist verschlüsselt (SQLite3 Multiple Ciphers); der Schlüssel ist mit einem Schlüssel aus dem Android Keystore geschützt und verlässt das Gerät nie. Die App ist von Android- bzw. Google-Backups und vom Geräteumzug ausgenommen.</p>
-<p>Deine Daten bleiben gespeichert, bis du sie in der App löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Danach sind sie unwiederbringlich weg, sofern du keine Sicherung erstellt hast. Sicherungen und Exporte, die du außerhalb der App abgelegt hast, löschst du selbst.</p>
+<h2 id="loeschen">7. Speicherung, Sicherheit und Löschung</h2>
+<p>Die Datenbank ist verschlüsselt (SQLite3 Multiple Ciphers); der Schlüssel ist mit einem Schlüssel aus dem Android Keystore geschützt und verlässt das Gerät nie. Die App ist von Android- bzw. Google-Backups und vom Geräteumzug ausgenommen. Daten für den Familienserver werden mit Schlüsseln verschlüsselt, die auf deinen Geräten entstehen; auf andere Geräte gelangen sie nur verschlüsselt (Gerät koppeln, Wiederherstellungsschlüssel).</p>
+<p>Deine Daten bleiben auf dem Gerät gespeichert, bis du sie in der App löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Danach sind sie unwiederbringlich weg, sofern du keine Sicherung erstellt hast und sie nicht auf einem Familienserver liegen. Löschst du in der App ein Profil oder einen Eintrag, wird die Löschung auch an den Server und deine anderen Geräte weitergegeben. „Gerät trennen“ beendet den Abgleich und löscht die Anmeldung auf diesem Gerät; deine Daten bleiben hier erhalten. Dein Konto und die verschlüsselten Daten auf dem Server löscht der Betreiber bzw. Admin des Servers. Sicherungen und Exporte, die du außerhalb der App abgelegt hast, löschst du selbst.</p>
 <h2>8. Rechtsgrundlagen</h2>
-<p>Wir selbst verarbeiten keine personenbezogenen Daten aus der App. Soweit über die oben genannten Dienste Dritter technische Daten anfallen, geschieht dies, damit du die jeweilige Funktion nutzen kannst (Art. 6 Abs. 1 lit. b DSGVO) bzw. auf Grundlage des berechtigten Interesses an einer funktionierenden, sicheren App (Art. 6 Abs. 1 lit. f DSGVO). Der Zugriff auf Informationen auf deinem Gerät erfolgt nur, soweit er für die von dir gewünschte Funktion unbedingt erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<p>Wir selbst verarbeiten keine personenbezogenen Daten aus der App. Soweit über die oben genannten Dienste Dritter technische Daten anfallen, geschieht dies, damit du die jeweilige Funktion nutzen kannst (Art. 6 Abs. 1 lit. b DSGVO) bzw. auf Grundlage des berechtigten Interesses an einer funktionierenden, sicheren App (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung an den Familienserver und an die KI erfolgt nur, wenn du sie einrichtest bzw. ausdrücklich einschaltest; bei Gesundheitsdaten auf Grundlage deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du jederzeit widerrufen kannst, indem du die KI ausschaltest oder das Gerät vom Server trennst. Der Zugriff auf Informationen auf deinem Gerät erfolgt nur, soweit er für die von dir gewünschte Funktion unbedingt erforderlich ist (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 <h2>9. Deine Rechte</h2>
-<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Da deine Daten nur auf deinem Gerät liegen, kannst du die meisten dieser Rechte direkt selbst ausüben: Du siehst alle Daten in der App und kannst sie ändern und löschen sowie über die Sicherung bzw. den Export mitnehmen. Für Fragen erreichst du uns unter der oben genannten E-Mail-Adresse.</p>
+<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Da deine Daten nur auf deinem Gerät bzw. auf eurem eigenen Server liegen, kannst du die meisten dieser Rechte direkt selbst ausüben: Du siehst alle Daten in der App und kannst sie ändern und löschen sowie über die Sicherung bzw. den Export mitnehmen. Für Daten auf einem Familienserver wende dich an dessen Betreiber. Für Fragen erreichst du uns unter der oben genannten E-Mail-Adresse.</p>
 <p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, insbesondere in dem Mitgliedstaat deines Aufenthaltsorts.</p>
 <h2>10. Kinder</h2>
-<p>Die App richtet sich nicht an Kinder unter 16 Jahren. Wir erheben wissentlich keine Daten von Kindern.</p>
+<p>Die App richtet sich nicht an Kinder unter 16 Jahren. Eltern können für ihre Kinder ein Profil anlegen und deren Trainings selbst führen; diese Daten bleiben wie alle anderen auf dem Gerät bzw. Ende-zu-Ende verschlüsselt auf eurem Familienserver. Wir erheben wissentlich keine Daten von Kindern.</p>
 <h2>11. Änderungen</h2>
 <p>Wenn sich die App so ändert, dass diese Erklärung nicht mehr zutrifft, passen wir sie an. Das Datum oben zeigt den aktuellen Stand.</p>
 <h2>12. Kontakt</h2>
@@ -74,44 +84,54 @@ E-Mail: joel@maispace.de</p>
 </section>
 <section id="en" lang="en">
 <h1>Privacy Policy for the app “Fitness”</h1>
-<p>Last updated: 12 October 2026 · Android package <code>space.mai.mai_fitness</code></p>
+<p>Last updated: 30 December 2026 · Android package <code>space.mai.mai_fitness</code></p>
 <h2>Summary</h2>
-<p>“Fitness” is a local training companion with exercise library, training plans, workout log, progress and achievements. No account is needed. The app has no internet permission: your entries stay on your device, we as the provider receive none of your data, and there is no advertising, analytics or tracking.</p>
+<p>“Fitness” is a training companion with exercise library, training plans, workout log, progress, achievements and profiles for several people. No account is needed: without further setup, all entries stay encrypted on your device and the app makes no network connections.</p>
+<p>Optionally, you can connect the app to a <strong>self-hosted family server</strong> (“Mai Hub”) to sync between your devices and share profiles with your family. This data is end-to-end encrypted on the device. Also optional and off by default are <strong>AI suggestions</strong> via that server. We as the provider run no server, receive none of your data, and there is no advertising and no analytics or tracking service.</p>
 <h2>1. Controller</h2>
 <p>Joël Maximilian Mai (developer account “maispace” on Google Play)<br>
 Quettinghofstr. 125, 50769 Köln, Germany<br>
 E-mail: joel@maispace.de</p>
-<h2>2. Principle: your data stays on your device</h2>
-<p>Everything you enter in the app is stored and processed only locally on your device. There is no user account and no server to which the app sends your content. We have no access to your data and can neither view nor restore it.</p>
-<p>The published app contains no internet permission. It therefore cannot send any data to the internet on its own.</p>
+<p>Whoever runs a family server (usually you or a family member) is responsible for it, not us. See section 6.</p>
+<h2>2. Principle: your data stays with you</h2>
+<p>Everything you enter in the app is stored and processed locally on your device. We have no server the app sends your content to, no access to your data, and cannot view or restore it.</p>
+<p>The app has the internet permission solely for the optional family server. Connections go only to the address you enter yourself, and only encrypted via HTTPS (unencrypted connections are blocked in the published app). As long as you do not enter a server, there is no network traffic at all.</p>
 <h2>3. Data the app processes on your device</h2>
-<ul><li>Training plans, custom exercises and notes.</li>
+<ul><li>Profiles: name, type (adult or child) and, if you enter it, year of birth. Each profile has its own plans, workouts, personal records and achievements.</li>
+<li>Training plans, custom exercises and notes.</li>
 <li>Workout log: date, exercises, sets, repetitions, weights, times; personal records, forecasts and achievements calculated from them.</li>
-<li>Settings (e.g. weekly goal, reminder time).</li></ul>
-<p>Training data may allow conclusions about your health. It is processed only on your device and is not transmitted to us or any third party.</p>
+<li>Settings (e.g. weekly goal, reminder time, AI on/off).</li>
+<li>Only with a family server: server address, username and your account’s secret keys. They are kept only in the encrypted database and never in backups.</li></ul>
+<p>Training data may allow conclusions about your health. It is not transmitted to us or any third party.</p>
 <h2>4. Permissions</h2>
-<p>Android asks for your consent for most permissions; you can revoke them at any time in the system settings. The app uses:</p>
-<ul><li><strong>Notifications, start after reboot, vibration</strong>: for the local training reminder. It is scheduled on the device, not via a server.</li></ul>
+<p>Android asks for your consent for some permissions; you can revoke them at any time in the system settings. The app uses:</p>
+<ul><li><strong>Internet</strong>: only for the optional family server (see section 5).</li>
+<li><strong>Notifications, start after reboot</strong>: for the local training reminder. It is scheduled on the device, not via a server.</li>
+<li><strong>Vibration</strong>: a short vibration at the end of the rest timer.</li></ul>
 <p>The app has no camera, microphone, location, contacts or body-sensor permission and does not use Health Connect.</p>
 <h2>5. When data can leave the device</h2>
-<p>Data leaves your device only in the following cases, almost always through a deliberate action on your part:</p>
-<ul><li><strong>Encrypted backup (<code>.maifit</code>)</strong>: you create it yourself; it is encrypted with your password (AES-256-GCM, PBKDF2).</li>
+<p>Data leaves your device only in the following cases, each only if you set up or trigger the feature:</p>
+<ul><li><strong>Family server (optional)</strong>: if you enter a Mai Hub server and create an account, the app syncs workout data with your other devices and profiles with your family. All content (including profile names) is end-to-end encrypted on the device first; the server cannot read it. Workouts, plans and records are kept in your personal space, which only your own devices can decrypt. Profiles are kept in the family space, which all family members can read, and are shared by all Mai apps of the family. The server only sees technical metadata: your username, public keys, family membership, size and time of the encrypted records and – like any server – your IP address.</li>
+<li><strong>AI suggestions (optional, off by default)</strong>: only if you turn AI on (the app first explains what is sent), the family admin allows it for Fitness and you tap “Adjust plan with AI”, the plan’s exercises, their targets, your recent results, your weekly goal, the profile type and, if known, age are sent <strong>in plain text</strong> to your family server. The server passes them to a language model running there, does not store or log the content, and returns only the suggestion. Names and notes are not sent. You decide whether to apply or discard the suggestion.</li>
+<li><strong>Encrypted backup (<code>.maifit</code>)</strong>: you create it yourself; it is encrypted with your password (AES-256-GCM, PBKDF2). The family server login is never included.</li>
 <li><strong>CSV export</strong>: the workout history as CSV is only created when you ask for it and is handed to the app you choose. This file is not encrypted.</li>
 <li><strong>Home screen widget</strong>: the “Next workout” widget shows plan, day and exercises. This excerpt is stored in the app’s storage so that Android can display it.</li>
+<li><strong>Mai Launcher</strong>: the app hands the same brief widget status, on the device only, to other Mai apps signed with the same key (e.g. for the overview in Mai Launcher). It does not leave the device.</li>
 <li><strong>Watch (Wear OS)</strong>: only if the Fitness watch app is installed on a paired watch, a brief status (plan name, day, week, streak; no exercises, weights or history) is sent to the watch via the data layer of Google Play services. The watch app has no internet permission.</li></ul>
-<h2>6. Third-party services</h2>
-<ul><li><strong>Google Play services (Wearable)</strong>: transfer of the watch status, see above.</li>
+<h2>6. Family server and third-party services</h2>
+<ul><li><strong>Family server (Mai Hub)</strong>: the server software is open source (<a href="https://github.com/mai-space/app-hub">github.com/mai-space/app-hub</a>) and is run by you, a family member or someone you trust. We do not run such a server and have no access to it. Whoever runs the server is responsible for it (retention, logs, language model).</li>
+<li><strong>Google Play services (Wearable)</strong>: transfer of the watch status, see above.</li>
 <li><strong>Google Play Store</strong>: when you download or update the app via Google Play, Google processes data (e.g. your Google account, device information) under its own responsibility. Google’s privacy policy applies: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. Crash reports that you send to Google via Android are only visible to us in anonymised, aggregated form in the Play Console.</li></ul>
-<h2>7. Storage, security and deletion</h2>
-<p>The database is encrypted (SQLite3 Multiple Ciphers); its key is protected by a key from the Android Keystore and never leaves the device. The app is excluded from Android/Google backups and device-to-device transfer.</p>
-<p>Your data remains stored until you delete it in the app, clear the app data in Android’s settings or uninstall the app. After that it is gone for good unless you created a backup. You delete backups and exports stored outside the app yourself.</p>
+<h2 id="delete">7. Storage, security and deletion</h2>
+<p>The database is encrypted (SQLite3 Multiple Ciphers); its key is protected by a key from the Android Keystore and never leaves the device. The app is excluded from Android/Google backups and device transfer. Data for the family server is encrypted with keys created on your devices; they reach other devices only in encrypted form (device linking, recovery key).</p>
+<p>Your data stays on the device until you delete it in the app, clear the app data in the Android settings or uninstall the app. It is then irrecoverably gone unless you created a backup or it is stored on a family server. If you delete a profile or entry in the app, the deletion is also passed on to the server and your other devices. “Disconnect device” stops syncing and removes the login from this device; your data stays here. Your account and the encrypted data on the server are deleted by the server’s operator or admin. Backups and exports you saved outside the app are yours to delete.</p>
 <h2>8. Legal bases</h2>
-<p>We ourselves do not process any personal data from the app. Where technical data arises through the third-party services named above, this happens so that you can use the respective feature (Art. 6(1)(b) GDPR) or on the basis of our legitimate interest in a functioning, secure app (Art. 6(1)(f) GDPR). Information on your device is accessed only where strictly necessary for the feature you requested (Section 25(2) no. 2 TDDDG).</p>
+<p>We ourselves do not process any personal data from the app. Where technical data arises via the third-party services mentioned above, this happens so that you can use the respective feature (Art. 6(1)(b) GDPR) or on the basis of the legitimate interest in a functioning, secure app (Art. 6(1)(f) GDPR). Data is sent to the family server and to the AI only if you set it up or explicitly turn it on; for health data on the basis of your explicit consent (Art. 9(2)(a) GDPR), which you can withdraw at any time by turning AI off or disconnecting the device from the server. Information on your device is only accessed where strictly necessary for the feature you requested (Section 25(2) no. 2 TDDDG).</p>
 <h2>9. Your rights</h2>
-<p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). Because your data is only on your device, you can exercise most of these rights directly yourself: you see all data in the app and can change and delete it and take it with you via backup or export. For questions, contact us at the e-mail address above.</p>
+<p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR). Because your data is only on your device or on your own server, you can exercise most of these rights directly yourself: you see all data in the app and can change and delete it and take it with you via backup or export. For data on a family server, contact its operator. For questions, contact us at the e-mail address above.</p>
 <p>You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the member state of your residence.</p>
 <h2>10. Children</h2>
-<p>The app is not directed at children under 16. We do not knowingly collect data from children.</p>
+<p>The app is not directed at children under 16. Parents can create a profile for their children and log their workouts themselves; like all other data, it stays on the device or end-to-end encrypted on your family server. We do not knowingly collect data from children.</p>
 <h2>11. Changes</h2>
 <p>If the app changes in a way that makes this policy inaccurate, we will update it. The date at the top shows the current version.</p>
 <h2>12. Contact</h2>

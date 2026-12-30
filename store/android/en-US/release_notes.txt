@@ -1,0 +1,1 @@
+New: profiles for the whole family – everyone with their own plans, workouts and achievements. Optional: sync between your devices via your self-hosted Mai Hub server (end-to-end encrypted) and AI suggestions for your plan via that server (off by default). Without a server, everything stays on your device as before.

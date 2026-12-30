@@ -1,4 +1,4 @@
-Fitness ist dein Trainingsbegleiter fürs Studio und für zu Hause. Die App sagt dir, was heute dran ist, wie die Übung geht und mit welchem Gewicht oder wie vielen Wiederholungen du trainierst – und passt das nach jedem Training von selbst an. Ohne Konto, ohne Werbung, alles bleibt verschlüsselt auf deinem Gerät.
+Fitness ist dein Trainingsbegleiter fürs Studio und für zu Hause. Die App sagt dir, was heute dran ist, wie die Übung geht und mit welchem Gewicht oder wie vielen Wiederholungen du trainierst – und passt das nach jedem Training von selbst an. Ohne Konto, ohne Werbung, alles bleibt verschlüsselt auf deinem Gerät – und wenn du magst, gleichst du über euren eigenen Familienserver ab.
 
 SO EINFACH GEHT'S
 • Einrichtung in drei Schritten: Studio, zu Hause oder beides, dazu deine Trainingstage.
@@ -23,9 +23,16 @@ DRANBLEIBEN
 • Widget „Nächstes Training“ für den Startbildschirm, frei skalierbar
 • Wear OS: Kachel und Komplikation mit deinem nächsten Training
 
+FÜR DIE GANZE FAMILIE (OPTIONAL)
+• Profile: Jede Person hat eigene Pläne, Trainings, Bestwerte und Erfolge – auch Kinder
+• Abgleich zwischen deinen Geräten über einen selbst betriebenen Mai-Hub-Server, Ende-zu-Ende verschlüsselt
+• Profile teilen sich alle Mai-Apps der Familie
+• KI-Vorschlag „Plan anpassen“ über euren Server: Standard aus, nur auf Tippen, ohne Namen. Du entscheidest, was du übernimmst.
+
 DEINE DATEN GEHÖREN DIR
-• Kein Konto, keine Werbung, keine Analyse-Dienste
-• Die App hat keinen Internetzugriff
+• Kein Konto nötig, keine Werbung, keine Analyse-Dienste
+• Ohne eingetragenen Server baut die App keine Verbindung ins Internet auf
+• Mit Server: nur zu deiner Adresse, nur HTTPS; der Server sieht nur verschlüsselte Daten
 • Datenbank verschlüsselt, der Schlüssel liegt im Android Keystore
 • Sicherung als passwortgeschützte Datei zum Umziehen auf ein neues Handy
 • Trainingsverlauf als CSV-Tabelle exportieren

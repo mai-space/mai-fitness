@@ -1259,5 +1259,5 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsPrivacyText =>
-      'Alles bleibt auf deinem Gerät: kein Konto, keine Cloud, keine Werbung, keine Analyse. Die Datenbank ist verschlüsselt; die App hat keinen Internetzugriff. Daten verlassen das Gerät nur, wenn du selbst eine Sicherung oder Tabelle teilst.';
+      'Alles bleibt auf deinem Gerät: kein Konto nötig, keine Werbung, keine Analyse. Die Datenbank ist verschlüsselt. Ins Internet verbindet sich die App nur, wenn du einen Familienserver einträgst – dann nur zu dieser Adresse, Ende-zu-Ende verschlüsselt. Sonst verlassen Daten das Gerät nur, wenn du selbst eine Sicherung oder Tabelle teilst.';
 }

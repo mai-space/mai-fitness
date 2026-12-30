@@ -22,6 +22,8 @@ import 'package:mai_fitness/data/starter_plans.dart';
 import 'package:mai_fitness/domain/exercises/catalog.dart';
 import 'package:mai_fitness/domain/exercises/exercise.dart';
 import 'package:mai_fitness/features/exercises/exercise_detail_page.dart';
+import 'package:mai_fitness/features/hub/hub_page.dart';
+import 'package:mai_fitness/features/profiles/profiles.dart';
 import 'package:mai_fitness/features/progress/achievements_page.dart';
 import 'package:mai_fitness/features/workout/workout_page.dart';
 import 'package:mai_fitness/l10n/l10n.dart';
@@ -163,6 +165,19 @@ Future<void> _screens(
   await _wait(tester, 600);
   await capture('phone_08_library');
 
+  // Profile der (erfundenen) Familie und der optionale Familienserver.
+  nav.push(MaterialPageRoute<void>(builder: (_) => const ProfilesPage()));
+  await _wait(tester, 600);
+  await capture('phone_09_profiles');
+  nav.pop();
+  await _wait(tester);
+
+  nav.push(MaterialPageRoute<void>(builder: (_) => const HubPage()));
+  await _wait(tester, 600);
+  await capture('phone_10_family_server');
+  nav.pop();
+  await _wait(tester);
+
   await tester.runAsync(s.dispose);
 }
 
@@ -188,6 +203,9 @@ Future<void> _featureGraphic(WidgetTester tester, Directory out, String lang)
 /// Acht Wochen Training Mo/Mi/Fr (mit ein paar Lücken), jeweils mit den
 /// Vorschlägen der App — so entsteht die echte automatische Steigerung.
 Future<void> _seed(AppServices s, String lang) async {
+  // Weitere Profile der Beispielfamilie (frei erfunden).
+  await s.profiles.save(name: 'Sam');
+  await s.profiles.save(name: 'Kim', kind: 'child', birthYear: 2015);
   for (final plan in StarterPlans.forPlace(TrainingPlace.gym)) {
     await s.routines.createFromTemplate(plan.name.of(lang), plan.entries);
   }
